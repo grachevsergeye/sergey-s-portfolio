@@ -41,11 +41,7 @@ const listVariants = {
 
 const Services = () => {
 
-    const { t, i18n } = useTranslation();
-  
-    useEffect(() => {
-      i18n.changeLanguage(navigator.language);
-    }, []);
+    const { t } = useTranslation();
 
     const services = [
 
@@ -53,7 +49,7 @@ const Services = () => {
         id: 1,
         img: "/service1.png",
         title: `${t("web")}`,
-        counter: 9,
+        counter: 12,
       },
       {
         id: 2,
@@ -65,13 +61,14 @@ const Services = () => {
         id: 3,
         img: "/service3.png",
         title: `${t("brand")}`,
-        counter: 5,
+        counter: 7,
       },
     ];
 
   const [currentServiceId, setCurrentServiceId] = useState(1);
   const ref = useRef();
   const isInView = useInView(ref, { margin: "-200px" });
+
   return (
     <div className="services" ref={ref}>
       <div className="sSection left">
@@ -105,8 +102,8 @@ const Services = () => {
           ))}
         </motion.div>
         <div className="counterList">
-          <Counter from={0} to={15} text={t("proj")} />
-          <Counter from={0} to={15} text={t("happy")} />
+          <Counter from={0} to={22} text={t("proj")} />
+          <Counter from={0} to={22} text={t("happy")} />
         </div>
       </div>
       <div className="sSection right">

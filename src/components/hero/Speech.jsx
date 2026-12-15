@@ -6,11 +6,7 @@ import { useEffect } from "react";
 
 const Speech = () => {
 
-  const { t, i18n } = useTranslation();
-
-	useEffect(() => {
-		i18n.changeLanguage(navigator.language);
-	}, []);
+  const { t } = useTranslation();
   
   return (
     <motion.div
@@ -30,7 +26,6 @@ const Speech = () => {
           wrapper="span"
           speed={40}
           deletionSpeed={60}
-          // omitDeletionAnimation
           repeat={Infinity}
         />
       </div>

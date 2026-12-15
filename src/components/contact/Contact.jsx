@@ -3,9 +3,8 @@ import emailjs from "@emailjs/browser";
 import { useRef, useState, useEffect } from "react";
 import { motion, useInView } from "motion/react";
 import ContactSvg from "./ContactSvg";
-import { Link } from "react-scroll";
 import { useTranslation } from "react-i18next";
-import "../lang/i18n"
+import "../lang/i18n";
 
 const listVariant = {
   initial: {
@@ -39,7 +38,7 @@ const Contact = () => {
         form.current,
         {
           publicKey: import.meta.env.VITE_PUBLIC_KEY,
-        }
+        },
       )
       .then(
         () => {
@@ -50,29 +49,28 @@ const Contact = () => {
           console.log(error);
           setError(true);
           setSuccess(false);
-        }
+        },
       );
   };
 
-  const isInView = useInView(ref, { margin: "-200px" });
+  const isInView = useInView(ref, {
+    margin: "-100px",
+    once: true,
+  });
 
-    const { t, i18n } = useTranslation();
-  
-    useEffect(() => {
-      i18n.changeLanguage(navigator.language);
-    }, []);
+  const { t } = useTranslation();
 
   return (
     <div className="contact" ref={ref}>
       <div className="cSection">
-      <motion.form
-            ref={form}
-            onSubmit={sendEmail}
-            variants={listVariant}
-            animate={isInView ? "animate" : "initial"}
-          >
+        <motion.form
+          ref={form}
+          onSubmit={sendEmail}
+          variants={listVariant}
+          animate={isInView ? "animate" : "initial"}
+        >
           <motion.h1 variants={listVariant} className="cTitle">
-          {t("keep")}
+            {t("keep")}
           </motion.h1>
           <motion.div variants={listVariant} className="formItem">
             <label>{t("name")}</label>
@@ -95,24 +93,20 @@ const Contact = () => {
             ></textarea>
           </motion.div>
           <motion.button variants={listVariant} className="formButton">
-          {t("s")}
+            {t("s")}
           </motion.button>
           {success && <span>Your message has been sent!</span>}
           {error && <span>Something went wrong!</span>}
         </motion.form>
         <motion.div className="homeButton">
-          <Link
-            to="home"
-            className="homeLink"
-            smooth={true}
-            duration={300}
-            offset={-50}
-          >
+          <a href="#home" className="homeLink">
             ⬆{t("home")}⬆
-          </Link>
+          </a>
         </motion.div>
       </div>
-      <div className="cSection"><ContactSvg/></div>
+      <div className="cSection">
+        <ContactSvg />
+      </div>
     </div>
   );
 };

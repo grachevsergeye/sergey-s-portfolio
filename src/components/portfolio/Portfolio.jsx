@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./portfolio.css";
 import { motion, useInView, useScroll, useTransform } from "motion/react";
-import "../lang/i18n"
+import "../lang/i18n";
 import { useTranslation } from "react-i18next";
 
 const imgVariants = {
@@ -40,16 +40,14 @@ const textVariants = {
 };
 
 const ListItem = ({ item }) => {
-
-    const { t, i18n } = useTranslation();
-  
-    useEffect(() => {
-      i18n.changeLanguage(navigator.language);
-    }, []);
+  const { t } = useTranslation();
 
   const ref = useRef();
 
-  const isInView = useInView(ref, { margin: "-100px" });
+  const isInView = useInView(ref, {
+    margin: "-100px",
+    once: true,
+  });
 
   return (
     <div className="pItem" ref={ref}>
@@ -79,20 +77,26 @@ const Portfolio = () => {
   const [containerDistance, setContainerDistance] = useState(0);
   const ref = useRef(null);
 
-  const { t, i18n } = useTranslation();
-  
+  const { t } = useTranslation();
+  const [isMobile, setIsMobile] = useState(
+    () => window.matchMedia("(max-width: 768px)").matches,
+  );
+
   useEffect(() => {
-    i18n.changeLanguage(navigator.language);
+    const mediaQuery = window.matchMedia("(max-width: 768px)");
+
+    const updateLayout = () => {
+      setIsMobile(mediaQuery.matches);
+    };
+
+    updateLayout();
+
+    mediaQuery.addEventListener("change", updateLayout);
+
+    return () => {
+      mediaQuery.removeEventListener("change", updateLayout);
+    };
   }, []);
-
-  // useEffect(() => {
-  //   if (ref.current) {
-  //     const rect = ref.current.getBoundingClientRect();
-  //     setContainerDistance(rect.left);
-  //   }
-  // }, []);
-
-  // FIX: Re-calculate when screen size changes
 
   const items = [
     {
@@ -149,18 +153,21 @@ const Portfolio = () => {
     };
   }, []);
 
-  const { scrollYProgress } = useScroll({ target: ref });
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end end"],
+  });
 
   const xTranslate = useTransform(
     scrollYProgress,
     [0, 1],
-    [0, -window.innerWidth * items.length]
+    isMobile ? [0, 0] : [0, -window.innerWidth * items.length],
   );
 
   const isPortfolioInView = useInView(ref, { margin: "-50% 0px -50% 0px" });
 
   return (
-    <div className="portfolio" ref={ref}>
+    <div className="portfolio" id="portfolio" ref={ref}>
       <motion.div className="pList" style={{ x: xTranslate }}>
         <div
           className="empty"
@@ -177,34 +184,35 @@ const Portfolio = () => {
       <section />
       <section />
       <section />
-      <div  className="pProgress"
-            style={{
-              opacity: isPortfolioInView ? 1 : 0,
-              pointerEvents: isPortfolioInView ? "auto" : "none",
-              transition: "opacity 0.5s ease",
-            }}
-          >
-            <svg width="80%" height="80%" viewBox="0 0 160 160">
-              <circle
-                cx="80"
-                cy="80"
-                r="70"
-                fill="none"
-                stroke="#ddd"
-                strokeWidth={20}
-              />
-              <motion.circle
-                cx="80"
-                cy="80"
-                r="70"
-                fill="none"
-                stroke="#795dbb"
-                strokeWidth={20}
-                style={{ pathLength: scrollYProgress }}
-                transform="rotate(-90 80 80)"
+      <div
+        className="pProgress"
+        style={{
+          opacity: isPortfolioInView ? 1 : 0,
+          pointerEvents: isPortfolioInView ? "auto" : "none",
+          transition: "opacity 0.5s ease",
+        }}
+      >
+        <svg width="80%" height="80%" viewBox="0 0 160 160">
+          <circle
+            cx="80"
+            cy="80"
+            r="70"
+            fill="none"
+            stroke="#ddd"
+            strokeWidth={20}
           />
-          </svg>
-        </div>
+          <motion.circle
+            cx="80"
+            cy="80"
+            r="70"
+            fill="none"
+            stroke="#795dbb"
+            strokeWidth={20}
+            style={{ pathLength: scrollYProgress }}
+            transform="rotate(-90 80 80)"
+          />
+        </svg>
+      </div>
     </div>
   );
 };

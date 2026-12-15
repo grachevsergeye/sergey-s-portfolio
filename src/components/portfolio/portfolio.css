@@ -109,9 +109,105 @@
   }
 }
 
+
+/* Desktop scroll spacers */
+.portfolio > section {
+  height: 100vh;
+}
+
 @media (max-width: 768px) {
+  .portfolio {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    padding: 30px 0 40px;
+  }
+
+  .pList {
+    position: relative;
+    top: auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    width: 100% !important;
+    height: auto;
+  }
+
+  /* Remove the desktop spacing element */
+  .pList > .empty {
+    display: none;
+  }
+
+  /* Hide the five desktop scroll spacers */
+  .portfolio > section {
+    display: none;
+  }
+
+  /* Project cards */
+  .pItem {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+
+    gap: 18px;
+    padding: 18px;
+
+    overflow: hidden;
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.07) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .pImg {
+    width: 100%;
+    max-height: 260px;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+  }
+
+  .pImg img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pText {
+    width: 100%;
+    gap: 14px;
+  }
+
+  .pText h1 {
+    font-size: clamp(23px, 6vw, 32px);
+    line-height: 1.2;
+  }
+
+  .pText p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .pText a {
+    align-self: flex-start;
+  }
+
+  .pText button {
+    min-height: 44px;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+
+  /* Horizontal progress indicator isn't needed */
   .pProgress {
-    width: 70px;
-    height: 70px;
+    display: none;
   }
 }

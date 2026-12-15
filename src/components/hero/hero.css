@@ -17,7 +17,7 @@
   position: absolute;
   bottom: 0;
   right: 0;
-  left:70px;
+  left: 70px;
   margin: auto;
   height: 105%;
   width: max-content;
@@ -38,7 +38,7 @@
 }
 
 .hTitle {
-  margin-top: 50px;
+  margin-top: 4rem;
   font-size: 40px;
   color: #795dbb;
 }
@@ -52,7 +52,7 @@
 }
 
 .awards {
-  width: 30%;
+  width: 40%;
 }
 
 .language-switcher {
@@ -221,72 +221,18 @@
 }
 
 @media (max-width: 1280px) {
-  .bg {
-    height: 60%;
-    top: auto;
-    bottom: 0;
-  }
-
-  .hImg {
-    height: 100%;
-  }
-
   .hTitle {
-    font-size: 28px;
+    font-size: clamp(28px, 3vw, 38px);
   }
 
   .awards {
-    width: 60%;
-  }
-
-  .bubbleContainer {
-    width: 100%;
+    width: 65%;
   }
 }
 
 @media (max-width: 1024px) {
-  .bg {
-    height: 50%;
-  }
-
   .hTitle {
-    font-size: 32px;
-  }
-
-    .awards {
-    width: 100%;
-  }
-
-  .awardList img {
-    width: 40px;
-    height: 40px;
-    padding: 5px;
-    background-color: white;
-    border-radius: 40%;
-  }
-}
-
-@media (max-width: 768px) {
-  .hero {
-    flex-direction: column;
-  }
-
-  .bg {
-    height: 60%;
-  }
-
-  .hSection {
-    width: 100%;
-  }
-
-  .hSection.left {
-    align-items: center;
-    text-align: center;
-    gap: 36px;
-  }
-
-  .hTitle {
-    font-size: 18px;
+    font-size: 30px;
   }
 
   .awards {
@@ -294,16 +240,183 @@
   }
 
   .awardList {
-    justify-content: center;
+    flex-wrap: wrap;
   }
 
-  .hSection.right {
-    justify-content: end;
+  .awardList img {
+    width: 42px;
+    height: 42px;
+    padding: 6px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: auto;
+    min-height: 100svh;
+    padding: 82px 4px 24px;
+    overflow: hidden;
   }
 
+  .hero .language-switcher {
+    display: none;
+  }
+
+  /* Keep the portrait, remove the animated 3D background */
+  .bg {
+    position: absolute;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 52%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .bg canvas {
+    display: none;
+  }
+
+  .hImg {
+    position: absolute;
+    height: min(48svh, 380px);
+    width: auto;
+    left: auto;
+    right: -20px;
+    bottom: 0;
+    margin: 0;
+    opacity: 0.85;
+  }
+
+  .hImg img {
+    width: auto;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
+    object-position: bottom right;
+  }
+
+  .hSection {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+  }
+
+  .hSection.left {
+    position: relative;
+    z-index: 1;
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 20px;
+  }
+
+  .hTitle {
+    max-width: 620px;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: clamp(30px, 8vw, 44px);
+    line-height: 1.12;
+  }
+
+  /* Keep the language control above the heading */
+  .language-switcher {
+    position: absolute;
+    top: 16px;
+    left: 4px;
+    right: auto;
+    z-index: 1000;
+  }
+
+  /* Keep your professional title, remove the decorative content */
+  .awards {
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  .awards h2 {
+    font-size: clamp(18px, 4.5vw, 23px);
+    line-height: 1.25;
+  }
+
+  .awards p,
+  .awardList,
+  .scroll,
   .follow,
   .bubbleContainer,
   .certificate {
-    display: none;
+    display: none !important;
+  }
+
+  /* The contact circle stays in the bottom-right corner */
+  .hSection.right {
+    position: static;
+    height: 0;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .contactButton {
+    position: absolute;
+    left: 0;
+    bottom: 24px;
+    z-index: 3;
+  }
+
+  .contactButton svg {
+    width: 92px;
+    height: 92px;
+  }
+
+  .contactButton .arrow {
+    width: 48px;
+    height: 48px;
+  }
+
+  .contactButton .arrow svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .contactLink {
+    display: block;
+    margin: 0;
+  }
+
+  .circleText {
+    font-size: 18px;
+    letter-spacing: 2px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero {
+    padding-top: 78px;
+  }
+
+  .hTitle {
+    font-size: 29px;
+  }
+
+  .hImg {
+    right: -28px;
+  }
+
+  .contactButton svg {
+    width: 82px;
+    height: 82px;
+  }
+}
+
+/* Move social rail slightly inward on desktop */
+@media (min-width: 769px) {
+  .hSection.right .follow {
+    margin-right: clamp(32px, 5vw, 85px);
   }
 }
