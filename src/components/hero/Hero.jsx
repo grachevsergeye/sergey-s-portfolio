@@ -209,16 +209,7 @@ const Hero = () => {
           >
             <img src="/whatsapp.png" alt="" />
           </motion.a>
-          <motion.a
-            variants={followVariants}
-            href="https://x.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <img src="/x.png" alt="" />
-          </motion.a>
+
           <motion.div variants={followVariants} className="followTextContainer">
             <div className="followText">{t("cof")}</div>
           </motion.div>

@@ -22,35 +22,47 @@ const listVariant = {
 };
 
 const Contact = () => {
-  const [success, setSuccess] = useState(false);
-  const [error, setError] = useState(false);
-
   const ref = useRef();
   const form = useRef();
 
-  const sendEmail = (e) => {
+  const [sending, setSending] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [error, setError] = useState("");
+
+  const sendEmail = async (e) => {
     e.preventDefault();
 
-    emailjs
-      .sendForm(
+    if (sending || !form.current) return;
+
+    setSending(true);
+    setSuccess(false);
+    setError("");
+
+    try {
+      const response = await emailjs.sendForm(
         import.meta.env.VITE_SERVICE_ID,
         import.meta.env.VITE_TEMPLATE_ID,
         form.current,
         {
           publicKey: import.meta.env.VITE_PUBLIC_KEY,
         },
-      )
-      .then(
-        () => {
-          setSuccess(true);
-          setError(false);
-        },
-        (error) => {
-          console.log(error);
-          setError(true);
-          setSuccess(false);
-        },
       );
+
+      console.log("EmailJS success:", response.status, response.text);
+
+      setSuccess(true);
+      form.current.reset();
+    } catch (err) {
+      console.error("EmailJS submission failed:", {
+        status: err.status,
+        message: err.text,
+        error: err,
+      });
+
+      setError(err.text || "Something went wrong!");
+    } finally {
+      setSending(false);
+    }
   };
 
   const isInView = useInView(ref, {
@@ -74,29 +86,47 @@ const Contact = () => {
           </motion.h1>
           <motion.div variants={listVariant} className="formItem">
             <label>{t("name")}</label>
-            <input type="text" name="user_username" placeholder="Jason Jay" />
+            <input
+              type="text"
+              name="from_name"
+              placeholder="Jason Jay"
+              required
+            />
           </motion.div>
           <motion.div variants={listVariant} className="formItem">
             <label>Email</label>
             <input
               type="email"
-              name="user_email"
+              name="reply_to"
               placeholder="example@gmail.com"
+              required
             />
           </motion.div>
           <motion.div variants={listVariant} className="formItem">
             <label>{t("mess")}</label>
             <textarea
               rows={10}
-              name="user_message"
+              name="message"
               placeholder={t("write")}
-            ></textarea>
+              required
+            />
           </motion.div>
-          <motion.button variants={listVariant} className="formButton">
-            {t("s")}
+          {/* Recipient's name for the template greeting */}
+          <input type="hidden" name="to_name" value="Sergey" />
+          <motion.button
+            variants={listVariant}
+            className="formButton"
+            type="submit"
+            disabled={sending}
+          >
+            {sending ? "Sending..." : t("s")}
           </motion.button>
-          {success && <span>Your message has been sent!</span>}
-          {error && <span>Something went wrong!</span>}
+
+          {success && (
+            <span className="formSuccess">Your message has been sent!</span>
+          )}
+
+          {error && <span className="formError">{error}</span>}
         </motion.form>
         <motion.div className="homeButton">
           <a href="#home" className="homeLink">

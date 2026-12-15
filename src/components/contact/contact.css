@@ -249,3 +249,18 @@
     padding: 20px;
   }
 }
+
+.formSuccess {
+  color: #79d9a0;
+  font-size: 14px;
+}
+
+.formError {
+  color: #ff8585;
+  font-size: 14px;
+}
+
+.formButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
