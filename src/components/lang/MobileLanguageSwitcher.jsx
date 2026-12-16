@@ -1,4 +1,4 @@
-
+import { useLanguageTransition } from "../../layout/LanguageTransition";
 import { motion } from "motion/react";
 import { useTranslation } from "react-i18next";
 
@@ -11,12 +11,14 @@ const languages = [
 const MobileLanguageSwitcher = () => {
   const { i18n } = useTranslation();
 
-  const currentCode = (
-    i18n.resolvedLanguage || i18n.language || "en"
-  ).split("-")[0];
+  const changeLanguage = useLanguageTransition();
+
+  const currentCode = (i18n.resolvedLanguage || i18n.language || "en").split(
+    "-",
+  )[0];
 
   const currentIndex = languages.findIndex(
-    (language) => language.code === currentCode
+    (language) => language.code === currentCode,
   );
 
   const currentLanguage = languages[currentIndex] || languages[0];
@@ -25,10 +27,7 @@ const MobileLanguageSwitcher = () => {
     languages[(Math.max(currentIndex, 0) + 1) % languages.length];
 
   const toggleLanguage = () => {
-    // Use the same persistence key as the desktop switcher.
-    localStorage.setItem("portfolio-language", nextLanguage.code);
-
-    void i18n.changeLanguage(nextLanguage.code);
+    void changeLanguage(nextLanguage.code);
   };
 
   return (

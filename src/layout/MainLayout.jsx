@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import MobileNavbar from "../components/navigation/MobileNavbar";
 import SmoothScroll from "./SmoothScroll";
+import LanguageTransition from "./LanguageTransition";
 
 const MainLayout = ({ children }) => {
   const { i18n } = useTranslation();
@@ -17,13 +18,15 @@ const MainLayout = ({ children }) => {
 
   return (
     <SmoothScroll>
-      <div className={`app-layout lang-${language}`}>
-        <MobileNavbar />
+      <LanguageTransition>
+        <div className={`app-layout lang-${language}`}>
+          <MobileNavbar />
 
-        <main className="app-main">
-          {children}
-        </main>
-      </div>
+          <main className="app-main">
+            {children}
+          </main>
+        </div>
+      </LanguageTransition>
     </SmoothScroll>
   );
 };

@@ -1,7 +1,29 @@
+
 .hero {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  max-width: 100%;
   height: 100%;
+
+  margin: 0 auto;
+
   overflow: hidden;
+
   display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.hSection {
+  flex: 0 0 40%;
+  width: 40%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .bg {
@@ -27,14 +49,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.hSection {
-  width: 50%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
 }
 
 .hTitle {
@@ -99,8 +113,8 @@
 }
 
 .awardList img {
-  width: 56px;
-  height: 56px;
+  width: 50px;
+  height: 50px;
   padding: 8px;
   background-color: white;
   border-radius: 40%;
@@ -119,15 +133,15 @@
 .follow {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 16px;
+  gap: 10px;
+  padding: 12px;
   background-color: #795dbb;
   border-bottom-right-radius: 10px;
 }
 
 .follow img {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
 }
 
 .followTextContainer {
@@ -417,6 +431,6 @@
 /* Move social rail slightly inward on desktop */
 @media (min-width: 769px) {
   .hSection.right .follow {
-    margin-right: clamp(32px, 5vw, 85px);
+    margin-right: clamp(1px, 1vw, 5px);
   }
 }

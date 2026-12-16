@@ -139,18 +139,13 @@
 ===================================== */
 
 @media (min-width: 769px) {
-
-  /* Break Services out of the centered container */
   .container > #services {
     position: relative;
-
-    width: 100vw;
+    width: 100%;
     max-width: none;
-
     height: 100vh;
     min-height: 100vh;
-
-    margin-left: calc(50% - 50vw);
+    margin: 0;
     padding: 0;
   }
 
@@ -162,8 +157,7 @@
     display: flex;
     align-items: stretch;
 
-    padding: 0 clamp(30px, 7vw, 120px);
-
+    padding: 0 clamp(24px, 4vw, 64px);
     overflow: hidden;
   }
 
@@ -179,7 +173,6 @@
 
   .sSection.left {
     align-items: flex-start;
-    padding-left: clamp(0px, 2vw, 32px);
   }
 
   .sSection.right {
@@ -194,28 +187,18 @@
     margin-bottom: 28px;
   }
 
-  .serviceList {
+  .serviceList,
+  .counterList {
     width: 100%;
     max-width: 560px;
   }
 
   .service {
     width: 100%;
-    max-width: 560px;
   }
 
-  .counterList {
-    width: 100%;
-    max-width: 560px;
-  }
-
-  /* Give the 3D model its entire column */
   .sSection.right > * {
     width: 100%;
     height: 100%;
-  }
-
-  .sSection.right canvas {
-    max-width: 100%;
   }
 }

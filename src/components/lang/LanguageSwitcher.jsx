@@ -1,7 +1,7 @@
-
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import "./LanguageSwitcher.css";
+import { useLanguageTransition } from "../../layout/LanguageTransition";
 
 const languages = [
   { code: "en", short: "ENG", name: "English" },
@@ -16,13 +16,14 @@ const LanguageSwitcher = () => {
   const wrapperRef = useRef(null);
   const triggerRef = useRef(null);
 
-  const currentCode = (
-    i18n.resolvedLanguage || i18n.language || "en"
-  ).split("-")[0];
+  const changeLanguage = useLanguageTransition();
+
+  const currentCode = (i18n.resolvedLanguage || i18n.language || "en").split(
+    "-",
+  )[0];
 
   const currentLanguage =
-    languages.find((language) => language.code === currentCode) ||
-    languages[0];
+    languages.find((language) => language.code === currentCode) || languages[0];
 
   // Restore the visitor's previously selected language.
   useEffect(() => {
@@ -58,8 +59,8 @@ const LanguageSwitcher = () => {
   }, []);
 
   const selectLanguage = (code) => {
-    localStorage.setItem("portfolio-language", code);
-    void i18n.changeLanguage(code);
+    void changeLanguage(code);
+
     setIsOpen(false);
     triggerRef.current?.focus();
   };

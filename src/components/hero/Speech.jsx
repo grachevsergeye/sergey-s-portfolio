@@ -1,13 +1,16 @@
+
 import { TypeAnimation } from "react-type-animation";
 import { motion } from "motion/react";
-import "../lang/i18n"
 import { useTranslation } from "react-i18next";
-import { useEffect } from "react";
 
 const Speech = () => {
+  const { t, i18n } = useTranslation();
 
-  const { t } = useTranslation();
-  
+  // TypeAnimation is memoized, so remount it when the language changes.
+  const language = (
+    i18n.resolvedLanguage || i18n.language || "en"
+  ).split("-")[0];
+
   return (
     <motion.div
       className="bubbleContainer"
@@ -16,11 +19,12 @@ const Speech = () => {
     >
       <div className="bubble">
         <TypeAnimation
+          key={language}
           sequence={[
             1500,
-            `${t("w")}`,
+            t("w"),
             1500,
-            `${t("g")}`,
+            t("g"),
             1500,
           ]}
           wrapper="span"
@@ -29,6 +33,7 @@ const Speech = () => {
           repeat={Infinity}
         />
       </div>
+
       <img src="/man.png" alt="" />
     </motion.div>
   );

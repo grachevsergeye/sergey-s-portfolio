@@ -1,39 +1,55 @@
 .portfolio {
-  height: 600vh;
   position: relative;
+  width: 100vw;
+  height: 600vh;
+
+  /* Break out of the centered .container */
+  margin-left: calc(50% - 50vw);
 }
 
 .pList {
   position: sticky;
   top: 0;
+  left: 0;
+
   display: flex;
+
   height: 100vh;
   width: max-content;
 }
 
 .pItem {
+  flex: 0 0 100vw;
+
   height: 100vh;
   width: 100vw;
+
   overflow: hidden;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   gap: 100px;
 }
 
-.pItem:nth-child(3) {
+.pItem:nth-child(1) {
+  background: linear-gradient(to right, transparent, #67366d);
+}
+
+.pItem:nth-child(2) {
   background: linear-gradient(to right, transparent, #944261);
 }
 
-.pItem:nth-child(4) {
+.pItem:nth-child(3) {
   background: linear-gradient(to right, #4e879c, #ab90ca);
 }
 
-.pItem:nth-child(5) {
+.pItem:nth-child(4) {
   background: linear-gradient(to right, #4e879c, #212953);
 }
 
-.pItem:nth-child(6) {
+.pItem:nth-child(5) {
   background: linear-gradient(to right, #4e879c, #c9aeae);
 }
 
@@ -41,7 +57,7 @@
   position: sticky;
   width: 80px;
   height: 80px;
-  left: 0;
+  left: 29px;
   bottom: 80%;
 }
 
@@ -118,14 +134,19 @@
 @media (max-width: 768px) {
   .portfolio {
     position: relative;
+
+    width: 100%;
     height: auto;
     min-height: 0;
+
+    margin-left: 0;
     padding: 30px 0 40px;
   }
 
   .pList {
     position: relative;
     top: auto;
+    left: auto;
 
     display: flex;
     flex-direction: column;
@@ -135,18 +156,9 @@
     height: auto;
   }
 
-  /* Remove the desktop spacing element */
-  .pList > .empty {
-    display: none;
-  }
-
-  /* Hide the five desktop scroll spacers */
-  .portfolio > section {
-    display: none;
-  }
-
-  /* Project cards */
+  /* The first card now starts immediately */
   .pItem {
+    flex: none;
     width: 100%;
     height: auto;
     min-height: 0;
@@ -164,6 +176,16 @@
 
     background: rgba(255, 255, 255, 0.07) !important;
     border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  /* Remove the desktop spacing element */
+  .pList > .empty {
+    display: none;
+  }
+
+  /* Hide the five desktop scroll spacers */
+  .portfolio > section {
+    display: none;
   }
 
   .pImg {

@@ -97,12 +97,12 @@ const Hero = () => {
           </motion.h2>
           <motion.p variants={awardVariants}>{t("tech")}</motion.p>
           <motion.div variants={awardVariants} className="awardList">
-            <motion.img variants={awardVariants} src="/react.png" alt="" />
-            <motion.img variants={awardVariants} src="/node.png" alt="" />
-            <motion.img variants={awardVariants} src="/mongodb.png" alt="" />
-            <motion.img variants={awardVariants} src="/figma.png" alt="" />
-            <motion.img variants={awardVariants} src="/ex.png" alt="" />
-            <motion.img variants={awardVariants} src="/tailwind.png" alt="" />
+            <motion.img variants={awardVariants} src="/react.png" alt="React" />
+            <motion.img variants={awardVariants} src="/node.png" alt="Node.js" />
+            <motion.img variants={awardVariants} src="/mongodb.png" alt="MongoDB" />
+            <motion.img variants={awardVariants} src="/figma.png" alt="Figma" />
+            <motion.img variants={awardVariants} src="/ex.png" alt="Express" />
+            <motion.img variants={awardVariants} src="/tailwind.png" alt="Tailwind CSS" />
           </motion.div>
         </motion.div>
         {/* SCROLL SVG */}
