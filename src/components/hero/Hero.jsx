@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import GemContainer from "./gem/GemContainer";
 import React from "react";
 import LanguageSwitcher from "../lang/LanguageSwitcher";
+import { useLenis } from "lenis/react";
 
 const awardVariants = {
   initial: {
@@ -51,6 +52,28 @@ const Hero = () => {
         <br />
       </React.Fragment>
     ));
+
+  const lenis = useLenis();
+
+  const scrollToServices = (event) => {
+    event.preventDefault();
+
+    const target = document.getElementById("services");
+
+    if (!target) return;
+
+    if (lenis) {
+      lenis.scrollTo(target, {
+        offset: 0,
+        duration: 1.1,
+      });
+    } else {
+      target.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  };
 
   const [isMobile, setIsMobile] = useState(
     () => window.matchMedia("(max-width: 768px)").matches,
@@ -98,11 +121,23 @@ const Hero = () => {
           <motion.p variants={awardVariants}>{t("tech")}</motion.p>
           <motion.div variants={awardVariants} className="awardList">
             <motion.img variants={awardVariants} src="/react.png" alt="React" />
-            <motion.img variants={awardVariants} src="/node.png" alt="Node.js" />
-            <motion.img variants={awardVariants} src="/mongodb.png" alt="MongoDB" />
+            <motion.img
+              variants={awardVariants}
+              src="/node.png"
+              alt="Node.js"
+            />
+            <motion.img
+              variants={awardVariants}
+              src="/mongodb.png"
+              alt="MongoDB"
+            />
             <motion.img variants={awardVariants} src="/figma.png" alt="Figma" />
             <motion.img variants={awardVariants} src="/ex.png" alt="Express" />
-            <motion.img variants={awardVariants} src="/tailwind.png" alt="Tailwind CSS" />
+            <motion.img
+              variants={awardVariants}
+              src="/tailwind.png"
+              alt="Tailwind CSS"
+            />
           </motion.div>
         </motion.div>
         {/* SCROLL SVG */}
@@ -115,7 +150,11 @@ const Hero = () => {
           }}
           className="scroll"
         >
-          <a href="#services" aria-label="Scroll to services">
+          <a
+            href="#services"
+            aria-label="Scroll to services"
+            onClick={scrollToServices}
+          >
             <motion.svg
               width="60px"
               height="60px"
@@ -266,11 +305,11 @@ const Hero = () => {
         </motion.div>
       </div>
       <div className="bg">
-          <Canvas>
-            <Suspense fallback="loading...">
-              <Shape />
-            </Suspense>
-          </Canvas>
+        <Canvas>
+          <Suspense fallback="loading...">
+            <Shape />
+          </Suspense>
+        </Canvas>
 
         <div className="hImg">
           <img src="/me2.png" alt="" />

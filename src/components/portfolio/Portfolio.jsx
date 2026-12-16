@@ -2,12 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./portfolio.css";
 
-import {
-  motion,
-  useInView,
-  useScroll,
-  useTransform,
-} from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
 
 import "../lang/i18n";
 import { useTranslation } from "react-i18next";
@@ -49,19 +44,15 @@ const textVariants = {
 
 const ListItem = ({ item }) => {
   const { t } = useTranslation();
-
   const ref = useRef(null);
-
-  const isInView = useInView(ref, {
-    margin: "-100px",
-    once: true,
-  });
 
   return (
     <div className="pItem" ref={ref}>
       <motion.div
         variants={imgVariants}
-        animate={isInView ? "animate" : "initial"}
+        initial="initial"
+        whileInView="animate"
+        viewport={{ once: true, amount: 0.1 }}
         className="pImg"
       >
         <img src={item.img} alt={item.title} />
@@ -69,16 +60,13 @@ const ListItem = ({ item }) => {
 
       <motion.div
         variants={textVariants}
-        animate={isInView ? "animate" : "initial"}
+        initial="initial"
+        whileInView="animate"
+        viewport={{ once: true, amount: 0.1 }}
         className="pText"
       >
-        <motion.h1 variants={textVariants}>
-          {item.title}
-        </motion.h1>
-
-        <motion.p variants={textVariants}>
-          {item.desc}
-        </motion.p>
+        <motion.h1 variants={textVariants}>{item.title}</motion.h1>
+        <motion.p variants={textVariants}>{item.desc}</motion.p>
 
         <motion.a
           variants={textVariants}
@@ -86,9 +74,7 @@ const ListItem = ({ item }) => {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <button type="button">
-            {t("view")}
-          </button>
+          <button type="button">{t("view")}</button>
         </motion.a>
       </motion.div>
     </div>
@@ -97,32 +83,14 @@ const ListItem = ({ item }) => {
 
 const Portfolio = () => {
   const ref = useRef(null);
-
-  const { t } = useTranslation();
+  const listRef = useRef(null);
 
   const [isMobile, setIsMobile] = useState(
-    () => window.matchMedia("(max-width: 768px)").matches
+    () => window.matchMedia("(max-width: 768px)").matches,
   );
 
-  const [viewportWidth, setViewportWidth] = useState(
-    () => window.innerWidth
-  );
-
-  useEffect(() => {
-    const updateLayout = () => {
-      setIsMobile(
-        window.matchMedia("(max-width: 768px)").matches
-      );
-
-      setViewportWidth(window.innerWidth);
-    };
-
-    window.addEventListener("resize", updateLayout);
-
-    return () => {
-      window.removeEventListener("resize", updateLayout);
-    };
-  }, []);
+  const [travelDistance, setTravelDistance] = useState(0);
+  const { t } = useTranslation();
 
   const items = [
     {
@@ -162,27 +130,83 @@ const Portfolio = () => {
     },
   ];
 
+
+useEffect(() => {
+  const media = window.matchMedia("(max-width: 768px)");
+
+  const measureLayout = () => {
+    setIsMobile(media.matches);
+
+    const list = listRef.current;
+    if (!list) return;
+
+    const panels = Array.from(list.querySelectorAll(".pItem"));
+
+    const totalTrackWidth = panels.reduce(
+      (total, panel) => total + panel.getBoundingClientRect().width,
+      0,
+    );
+
+    // Use the visible layout viewport, not window.innerWidth.
+    const viewportWidth = document.documentElement.clientWidth;
+
+    setTravelDistance(Math.max(0, totalTrackWidth - viewportWidth));
+  };
+
+  measureLayout();
+
+  const observer =
+    typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(measureLayout)
+      : null;
+
+  const list = listRef.current;
+  const panels = list?.querySelectorAll(".pItem") ?? [];
+
+  panels.forEach((panel) => observer?.observe(panel));
+
+  window.addEventListener("resize", measureLayout);
+  media.addEventListener("change", measureLayout);
+
+  return () => {
+    observer?.disconnect();
+    window.removeEventListener("resize", measureLayout);
+    media.removeEventListener("change", measureLayout);
+  };
+}, [items.length]);
+
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end end"],
   });
 
-  // Five cards require four viewport widths of horizontal travel.
   const xTranslate = useTransform(
     scrollYProgress,
     [0, 1],
-    isMobile
-      ? [0, 0]
-      : [0, -viewportWidth * (items.length - 1)]
+    [0, isMobile ? 0 : -travelDistance],
   );
 
-  const isPortfolioInView = useInView(ref, {
-    margin: "-50% 0px -50% 0px",
-  });
+  // Show the progress circle while the horizontal section is active.
+  const progressOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.01, 0.99, 1],
+    [0, 1, 1, 0],
+  );
+
+  // Five cards need five viewport heights in total:
+  // one sticky viewport + four viewport heights of horizontal travel.
+  const portfolioHeight = isMobile ? "auto" : `${items.length * 100}vh`;
 
   return (
-    <div className="portfolio" id="portfolio" ref={ref}>
+    <div
+      className="portfolio"
+      id="portfolio"
+      ref={ref}
+      style={{ height: portfolioHeight }}
+    >
       <motion.div
+        ref={listRef}
         className="pList"
         style={{ x: xTranslate }}
       >
@@ -191,30 +215,15 @@ const Portfolio = () => {
         ))}
       </motion.div>
 
-      {/* Desktop scroll spacers */}
-      <section />
-      <section />
-      <section />
-      <section />
-      <section />
-
-      {/* Progress indicator */}
-      <div
-        className="pProgress"
-        style={{
-          opacity: isPortfolioInView ? 1 : 0,
-          pointerEvents: isPortfolioInView ? "auto" : "none",
-          transition: "opacity 0.5s ease",
-        }}
-      >
-        <svg width="80%" height="80%" viewBox="0 0 160 160">
+      <motion.div className="pProgress" style={{ opacity: progressOpacity }}>
+        <svg viewBox="0 0 160 160" width="100%" height="100%">
           <circle
             cx="80"
             cy="80"
             r="70"
             fill="none"
             stroke="#ddd"
-            strokeWidth={20}
+            strokeWidth="12"
           />
 
           <motion.circle
@@ -223,12 +232,13 @@ const Portfolio = () => {
             r="70"
             fill="none"
             stroke="#795dbb"
-            strokeWidth={20}
+            strokeWidth="12"
+            strokeLinecap="round"
             style={{ pathLength: scrollYProgress }}
             transform="rotate(-90 80 80)"
           />
         </svg>
-      </div>
+      </motion.div>
     </div>
   );
 };

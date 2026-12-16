@@ -22,7 +22,7 @@ const App = () => {
 
   return (
     <MainLayout>
-      <div className="container">
+      <div className="site-container">
         <section id="home">
           <Hero />
         </section>
