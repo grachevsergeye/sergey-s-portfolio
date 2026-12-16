@@ -48,6 +48,10 @@ i18n.use(initReactI18next).init({
 
                 navOpen: "Open navigation menu",
                 navClose: "Close navigation menu",
+                portfolioIntroEyebrow: "SELECTED WORK",
+                portfolioIntroTitle: "My Portfolio.",
+                portfolioIntroSubtitle: "Feel free to check them out.",
+                portfolioIntroHint: "Scroll to explore"
             },
         },
         es: {
@@ -92,12 +96,16 @@ i18n.use(initReactI18next).init({
 
                 navOpen: "Abrir menú",
                 navClose: "Cerrar menú",
+                portfolioIntroEyebrow: "TRABAJOS SELECCIONADOS",
+                portfolioIntroTitle: "Mi portafolio.",
+                portfolioIntroSubtitle: "No dudes en echarles un vistazo.",
+                portfolioIntroHint: "Desliza para explorar",
             },
         },
         ru: {
             translation: {
                 hey: "<span style='color: #795dbb;'>Привет, Я Сергей!</span>",
-                full: "Я full-stack-разработчик с 1-летним опытом использования React и NodeJS. Свяжитесь со мной, если хотите узнать больше!",
+                full: "Я full-stack-разработчик с 2-летним опытом использования React и NodeJS. Свяжитесь со мной, если хотите сотрудничать!",
                 cof: "НАПИСАТЬ & ПОДПИСАТЬСЯ",
                 nice: "Хорошо оцененный Frontend/",
                 fulls: "FullStack разработчик",
@@ -136,6 +144,10 @@ i18n.use(initReactI18next).init({
 
                 navOpen: "Открыть меню",
                 navClose: "Закрыть меню",
+                portfolioIntroEyebrow: "ИЗБРАННЫЕ РАБОТЫ",
+                "portfolioIntroTitle": "Моё портфолио.",
+                portfolioIntroSubtitle: "Буду рад, если вы посмотрите мои проекты.",
+                portfolioIntroHint: "Листайте, чтобы посмотреть",
             },
         },
     },

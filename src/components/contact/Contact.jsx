@@ -6,6 +6,18 @@ import ContactSvg from "./ContactSvg";
 import { useTranslation } from "react-i18next";
 import "../lang/i18n";
 
+const formVariants = {
+  initial: {
+    opacity: 1,
+  },
+  animate: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.2,
+    },
+  },
+};
+
 const listVariant = {
   initial: {
     x: 100,
@@ -16,7 +28,24 @@ const listVariant = {
     opacity: 1,
     transition: {
       duration: 0.5,
-      staggerChildren: 0.2,
+      ease: "easeOut",
+    },
+  },
+};
+
+const mobileListVariant = {
+  initial: {
+    x: 0,
+    y: 20,
+    opacity: 0,
+  },
+  animate: {
+    x: 0,
+    y: 0,
+    opacity: 1,
+    transition: {
+      duration: 0.45,
+      ease: "easeOut",
     },
   },
 };
@@ -72,19 +101,37 @@ const Contact = () => {
 
   const { t } = useTranslation();
 
+  const [isMobile, setIsMobile] = useState(
+    () => window.matchMedia("(max-width: 768px)").matches,
+  );
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 768px)");
+
+    const update = () => setIsMobile(media.matches);
+
+    media.addEventListener("change", update);
+
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  const itemVariant = isMobile ? mobileListVariant : listVariant;
+
   return (
     <div className="contact" ref={ref}>
       <div className="cSection">
         <motion.form
           ref={form}
           onSubmit={sendEmail}
-          variants={listVariant}
+          variants={formVariants}
+          initial="initial"
           animate={isInView ? "animate" : "initial"}
         >
-          <motion.h1 variants={listVariant} className="cTitle">
+          <motion.h1 variants={itemVariant} className="cTitle">
             {t("keep")}
           </motion.h1>
-          <motion.div variants={listVariant} className="formItem">
+
+          <motion.div variants={itemVariant} className="formItem">
             <label>{t("name")}</label>
             <input
               type="text"
@@ -93,7 +140,8 @@ const Contact = () => {
               required
             />
           </motion.div>
-          <motion.div variants={listVariant} className="formItem">
+
+          <motion.div variants={itemVariant} className="formItem">
             <label>Email</label>
             <input
               type="email"
@@ -102,7 +150,8 @@ const Contact = () => {
               required
             />
           </motion.div>
-          <motion.div variants={listVariant} className="formItem">
+
+          <motion.div variants={itemVariant} className="formItem">
             <label>{t("mess")}</label>
             <textarea
               rows={10}
@@ -111,10 +160,11 @@ const Contact = () => {
               required
             />
           </motion.div>
-          {/* Recipient's name for the template greeting */}
+
           <input type="hidden" name="to_name" value="Sergey" />
+
           <motion.button
-            variants={listVariant}
+            variants={itemVariant}
             className="formButton"
             type="submit"
             disabled={sending}

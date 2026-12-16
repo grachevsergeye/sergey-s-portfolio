@@ -271,10 +271,12 @@
     display: flex;
     flex-direction: column;
     gap: 20px;
-    height: auto;
     min-height: 100svh;
     padding: 82px 4px 24px;
-    overflow: hidden;
+
+    /* Allow the background to extend beyond the site container */
+    overflow: visible;
+
     justify-content: flex-start;
   }
 
@@ -282,16 +284,22 @@
     display: none;
   }
 
-  /* Keep the portrait, remove the animated 3D background */
   .bg {
     position: absolute;
     top: auto;
     bottom: 0;
-    left: 0;
-    width: 100%;
+
+    /* Center a viewport-wide background inside the padded container */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
     height: 52%;
+
     z-index: 0;
     pointer-events: none;
+
+    /* Keep the portrait and background clipped to the viewport */
+    overflow: hidden;
   }
 
   .bg canvas {
