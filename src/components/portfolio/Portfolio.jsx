@@ -7,7 +7,7 @@ import {
   useTransform,
   useMotionValue,
   useSpring,
-  useMotionValueEvent,
+  useVelocity,
 } from "motion/react";
 
 import "../lang/i18n";
@@ -221,7 +221,7 @@ const PortfolioIntro = ({ projectCount }) => {
         "
       />
 
-      <div className="relative z-[1] w-[min(100%,1450px)]">
+      <div className="relative z-[1] w-[min(100%,1450px)] 3xl:w-[min(110%,2000px)]">
         {/* Eyebrow */}
         <motion.span
           initial={{ opacity: 0, y: 15 }}
@@ -263,6 +263,7 @@ const PortfolioIntro = ({ projectCount }) => {
             text-[clamp(76px,11vw,184px)]
             font-bold leading-[0.95]
             tracking-[-0.065em]
+            3xl:text-[clamp(106px,18vw,354px)]
 
             max-[768px]:gap-x-[0.15em]
             max-[768px]:text-[clamp(48px,14vw,88px)]
@@ -355,7 +356,7 @@ const PortfolioIntro = ({ projectCount }) => {
    INDIVIDUAL PROJECT
 ===================================== */
 
-const ListItem = ({ item, scrollDirection }) => {
+const ListItem = ({ item, scrollVelocity }) => {
   const { t } = useTranslation();
   const ref = useRef(null);
 
@@ -409,8 +410,8 @@ const ListItem = ({ item, scrollDirection }) => {
   const rotateY = useTransform(smoothX, [0, 1], [-14, 14]);
 
   // Background image parallax.
-const imageX = useTransform(smoothX, [0, 1], [4, -4]);
-const imageY = useTransform(smoothY, [0, 1], [3, -3]);
+  const imageX = useTransform(smoothX, [0, 1], [4, -4]);
+  const imageY = useTransform(smoothY, [0, 1], [3, -3]);
 
   // Track mouse position.
   const handleCardPointerMove = (event) => {
@@ -435,27 +436,49 @@ const imageY = useTransform(smoothY, [0, 1], [3, -3]);
   };
 
   // =====================================
-// SCROLL-DIRECTION FLOAT
-// =====================================
+  // DESKTOP SCROLL PARALLAX
+  // =====================================
 
-const scrollOffset = useMotionValue(0);
+  // This value affects the image, never the card frame.
+  const scrollImageOffset = useMotionValue(0);
 
-const smoothScrollOffset = useSpring(scrollOffset, {
-  stiffness: 75,
-  damping: 20,
-  mass: 0.8,
-});
+  const smoothScrollImageOffset = useSpring(scrollImageOffset, {
+    stiffness: 65,
+    damping: 20,
+    mass: 0.7,
+  });
 
-useEffect(() => {
-  const offset =
-    scrollDirection === "right"
-      ? 10
-      : scrollDirection === "left"
-        ? -10
-        : 0;
+  useEffect(() => {
+    // No scroll parallax on mobile or when reduced motion is requested.
+    if (
+      isMobile ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      scrollImageOffset.set(0);
+      return;
+    }
 
-  scrollOffset.set(offset);
-}, [scrollDirection, scrollOffset]);
+    const unsubscribe = scrollVelocity.on("change", (velocity) => {
+      // Normalize velocity and limit movement to 18px.
+      const normalized = Math.max(-1, Math.min(1, velocity / 1400));
+
+      // Downward scrolling = right.
+      // Upward scrolling = left.
+      scrollImageOffset.set(normalized * 18);
+    });
+
+    return () => {
+      unsubscribe();
+      scrollImageOffset.set(0);
+    };
+  }, [isMobile, scrollVelocity, scrollImageOffset]);
+
+  // Combine mouse parallax and scroll parallax.
+  // Both transformations affect the screenshot only.
+  const imageTranslateX = useTransform(
+    [imageX, smoothScrollImageOffset],
+    ([mouseOffset, scrollOffset]) => mouseOffset + scrollOffset,
+  );
 
   return (
     <div
@@ -509,27 +532,16 @@ useEffect(() => {
     min-[2000px]:max-h-[68vh]
   "
       >
-
-{/* Actual tilting and floating card */}
-<motion.div
-  onPointerMove={handleCardPointerMove}
-  onPointerLeave={handleCardPointerLeave}
-  onPointerCancel={handleCardPointerLeave}
-  style={{
-    x: smoothScrollOffset,
-    rotateX,
-    rotateY,
-    transformStyle: "preserve-3d",
-  }}
-  whileHover={{
-    scale: 1.015,
-  }}
-  transition={{
-    type: "spring",
-    stiffness: 180,
-    damping: 20,
-  }}
-  className="
+        <motion.div
+          onPointerMove={handleCardPointerMove}
+          onPointerLeave={handleCardPointerLeave}
+          onPointerCancel={handleCardPointerLeave}
+          style={{
+            rotateX,
+            rotateY,
+            transformStyle: "preserve-3d",
+          }}
+          className="
     group absolute inset-0
     overflow-hidden rounded-[14px]
     bg-[#211d30]
@@ -539,37 +551,35 @@ useEffect(() => {
 
     min-[769px]:rounded-[20px]
   "
->
-  {/* Screenshot */}
-  <motion.img
-    src={item.img}
-    alt={item.title}
-    draggable="false"
-    style={{
-      x: imageX,
-      y: imageY,
-    }}
-    whileHover={{
-      scale: 1.08,
-    }}
-    transition={{
-      duration: 0.7,
-      ease: [0.23, 1, 0.32, 1],
-    }}
-    className="
-      absolute inset-0
-      block h-full w-full
+        >
+          {/* Screenshot */}
+          <motion.img
+            src={item.img}
+            alt={item.title}
+            draggable="false"
+            style={{
+              x: imageTranslateX,
+              y: imageY,
+            }}
+            whileHover={{
+              scale: 1.04,
+            }}
+            transition={{
+              duration: 0.7,
+              ease: [0.23, 1, 0.32, 1],
+            }}
+            className="
+  absolute left-[-2%] top-[-2%]
+  block h-[106%] w-[104%]
+  object-cover
+  select-none
+  will-change-transform
+"
+          />
 
-      object-cover
-      select-none
-
-      will-change-transform
-    "
-  />
-
-  {/* Project number */}
-  <div
-    className="
+          {/* Project number */}
+          <div
+            className="
       pointer-events-none
       absolute left-5 top-5 z-10
 
@@ -585,17 +595,17 @@ useEffect(() => {
 
       backdrop-blur-md
     "
-  >
-    PROJECT / {String(item.id).padStart(2, "0")}
-  </div>
+          >
+            PROJECT / {String(item.id).padStart(2, "0")}
+          </div>
 
-  {/* Preview button: same destination as View Project */}
-  <a
-    href={item.link}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label={`Preview ${item.title}`}
-    className="
+          {/* Preview button: same destination as View Project */}
+          <a
+            href={item.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Preview ${item.title}`}
+            className="
       absolute bottom-5 right-5 z-20
 
       flex items-center gap-3
@@ -629,24 +639,22 @@ useEffect(() => {
 
       max-[768px]:hidden
     "
-  >
-    Preview
-
-    <span
-      aria-hidden="true"
-      className="
+          >
+            Preview
+            <span
+              aria-hidden="true"
+              className="
         text-base
         transition-transform duration-300
 
         group-hover:translate-x-1
         group-hover:-translate-y-1
       "
-    >
-      ↗
-    </span>
-  </a>
-</motion.div>
-
+            >
+              ↗
+            </span>
+          </a>
+        </motion.div>
       </motion.div>
 
       {/* Project information */}
@@ -792,8 +800,6 @@ const Portfolio = () => {
     amount: 0.01,
   });
 
-  const [scrollDirection, setScrollDirection] = useState("none");
-
   const [isMobile, setIsMobile] = useState(
     () => window.matchMedia("(max-width: 768px)").matches,
   );
@@ -890,27 +896,13 @@ const Portfolio = () => {
     };
   }, [items.length]);
 
-const { scrollYProgress, scrollY } = useScroll({
-  target: ref,
-  offset: ["start start", "end end"],
-});
+  const { scrollYProgress, scrollY } = useScroll({
+    target: ref,
+    offset: ["start start", "end end"],
+  });
 
-// Detect the direction of page scrolling.
-useMotionValueEvent(scrollY, "change", (latest) => {
-  const previous = scrollY.getPrevious();
-
-  if (previous === undefined) return;
-
-  const difference = latest - previous;
-
-  if (Math.abs(difference) < 0.5) return;
-
-  const direction = difference > 0 ? "right" : "left";
-
-  setScrollDirection((current) =>
-    current === direction ? current : direction
-  );
-});
+  // Actual vertical scrolling velocity (pixels per second).
+  const scrollVelocity = useVelocity(scrollY);
 
   const xTranslate = useTransform(
     scrollYProgress,
@@ -1004,13 +996,9 @@ useMotionValueEvent(scrollY, "change", (latest) => {
       >
         <PortfolioIntro projectCount={items.length} />
 
-{items.map((item) => (
-  <ListItem
-    item={item}
-    key={item.id}
-    scrollDirection={scrollDirection}
-  />
-))}
+        {items.map((item) => (
+          <ListItem item={item} key={item.id} scrollVelocity={scrollVelocity} />
+        ))}
       </motion.div>
 
       {/* Scroll progress */}

@@ -1,8 +1,12 @@
 import { Canvas } from "@react-three/fiber";
 import { Suspense } from "react";
-import React from "react";
-
-import { motion } from "motion/react";
+import React, { useRef } from "react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useReducedMotion,
+} from "motion/react";
 import { useTranslation } from "react-i18next";
 import { useLenis } from "lenis/react";
 
@@ -49,6 +53,21 @@ const Hero = () => {
   const { t } = useTranslation();
   const lenis = useLenis();
 
+  const heroRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  // Full-height parallax, directly synchronized with scrolling.
+  const portraitY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    ["0%", shouldReduceMotion ? "0%" : "100%"],
+  );
+
   const rolesText = t("roles")
     .split("\n")
     .map((line, index) => (
@@ -80,6 +99,7 @@ const Hero = () => {
 
   return (
     <div
+      ref={heroRef}
       className="
         hero relative isolate mx-auto flex
         h-full w-full max-w-full
@@ -225,17 +245,17 @@ const Hero = () => {
                 src={`/${image}`}
                 alt={name}
                 className="
-                  h-[50px] w-[50px] rounded-[40%]
-                  bg-white p-2
+      h-[50px] w-[50px] rounded-[40%]
+      bg-white p-2
 
-                  max-[1024px]:h-[42px]
-                  max-[1024px]:w-[42px]
-                  max-[1024px]:p-[6px]
+      max-[1024px]:h-[42px]
+      max-[1024px]:w-[42px]
+      max-[1024px]:p-[6px]
 
-                  min-[2000px]:h-[60px]
-                  min-[2000px]:w-[60px]
-                  min-[2000px]:p-2
-                "
+      min-[2000px]:h-[60px]
+      min-[2000px]:w-[60px]
+      min-[2000px]:p-2
+    "
               />
             ))}
           </motion.div>
@@ -385,7 +405,7 @@ const Hero = () => {
             <div
               className="
                 followText flex h-full w-max
-                origin-top-left translate-y-[-20px]
+                ml-[-2.7rem] mt-[2.5rem] translate-y-[0px]
                 rotate-90 items-center
                 rounded-br-[10px]
                 bg-accent-strong px-2 text-xs
@@ -397,9 +417,7 @@ const Hero = () => {
         </motion.div>
 
         {/* SPEECH BUBBLE */}
-
-          <Speech />
-
+        <Speech />
 
         {/* ANIMATION / CERTIFICATE */}
         <motion.div
@@ -544,18 +562,22 @@ const Hero = () => {
             max-[380px]:right-7
           "
         >
-          <img
+          <motion.img
             src="/me2.png"
             alt=""
+            style={{
+              y: portraitY,
+            }}
             className="
-              h-full w-full object-cover
+    h-full w-full object-cover
+    will-change-transform
 
-              max-[768px]:h-full
-              max-[768px]:w-auto
-              max-[768px]:max-w-none
-              max-[768px]:object-contain
-              max-[768px]:object-[right_bottom]
-            "
+    max-[768px]:h-full
+    max-[768px]:w-auto
+    max-[768px]:max-w-none
+    max-[768px]:object-contain
+    max-[768px]:object-[right_bottom]
+  "
           />
         </div>
       </div>
