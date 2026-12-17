@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { createPortal } from "react-dom";
@@ -5,7 +6,6 @@ import { useLenis } from "lenis/react";
 import { useTranslation } from "react-i18next";
 
 import MobileLanguageSwitcher from "../lang/MobileLanguageSwitcher";
-import "./MobileNavbar.css";
 
 const navigation = [
   { id: "home", key: "navHome", number: "01" },
@@ -35,12 +35,14 @@ const socials = [
 
 const MobileNavbar = () => {
   const [open, setOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+
   const { t } = useTranslation();
   const lenis = useLenis();
-  const [activeSection, setActiveSection] = useState("home");
 
   const closeMenu = () => setOpen(false);
 
+  // Navigation
   const navigateTo = (id) => {
     closeMenu();
 
@@ -59,6 +61,7 @@ const MobileNavbar = () => {
     }
   };
 
+  // Lock and unlock Lenis while the menu is open.
   useEffect(() => {
     if (!lenis) return;
 
@@ -73,13 +76,13 @@ const MobileNavbar = () => {
     };
   }, [open, lenis]);
 
+  // Track the currently visible section.
   useEffect(() => {
     let animationFrame = null;
 
     const updateActiveSection = () => {
       animationFrame = null;
 
-      // The section crossing this line is considered active.
       const marker = window.innerHeight * 0.35 + 64;
 
       let currentSection = "home";
@@ -97,7 +100,7 @@ const MobileNavbar = () => {
       });
 
       setActiveSection((previous) =>
-        previous === currentSection ? previous : currentSection,
+        previous === currentSection ? previous : currentSection
       );
     };
 
@@ -107,14 +110,11 @@ const MobileNavbar = () => {
       animationFrame = window.requestAnimationFrame(updateActiveSection);
     };
 
-    // Initial position
     updateActiveSection();
 
-    // Native scrolling
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate);
 
-    // Lenis scrolling
     if (lenis) {
       lenis.on("scroll", scheduleUpdate);
     }
@@ -133,7 +133,7 @@ const MobileNavbar = () => {
     };
   }, [lenis]);
 
-  // Close the menu when switching to desktop resolution.
+  // Close the menu when switching to desktop.
   useEffect(() => {
     const mediaQuery = window.matchMedia("(min-width: 769px)");
 
@@ -150,13 +150,13 @@ const MobileNavbar = () => {
     };
   }, []);
 
+  // Menu overlay
   const menu = (
     <AnimatePresence>
       {open && (
         <motion.div
           key="mobile-navigation"
           id="mobile-navigation-menu"
-          className="mobile-menu-overlay"
           data-lenis-prevent
           initial={{ opacity: 0, x: "-100%" }}
           animate={{ opacity: 1, x: 0 }}
@@ -168,49 +168,173 @@ const MobileNavbar = () => {
           role="dialog"
           aria-modal="true"
           aria-label={t("navMenu")}
+          className="
+            fixed inset-0 z-[1100]
+
+            hidden max-[768px]:block
+
+            h-[100vh] h-[100dvh]
+            w-auto max-w-full
+            box-border overflow-y-auto overscroll-contain
+
+            bg-[radial-gradient(circle_at_90%_15%,rgba(121,93,187,0.28),transparent_35%),linear-gradient(145deg,#292232,#45364f)]
+
+            px-6 pt-[90px] pb-[30px]
+
+            text-white
+
+            [-webkit-overflow-scrolling:touch]
+
+            max-[380px]:px-[18px]
+            max-[380px]:pt-[86px]
+            max-[380px]:pb-6
+          "
         >
-          <div className="mobile-menu-inner">
+          <div
+            className="
+              mx-auto flex min-h-full
+              w-full max-w-[560px]
+              flex-col
+            "
+          >
             {/* Menu introduction and language */}
-            <div className="mobile-menu-top">
+            <div
+              className="
+                mb-9 flex items-center
+                justify-between gap-4
+
+                max-[380px]:mb-[26px]
+                max-[380px]:gap-2
+              "
+            >
               <div>
-                <span className="mobile-menu-caption">{t("navExplore")}</span>
-                <h2>{t("navMenu")}</h2>
+                <span
+                  className="
+                    text-[11px] font-semibold
+                    uppercase tracking-[2px]
+                    text-[#ac94d2]
+                  "
+                >
+                  {t("navExplore")}
+                </span>
+
+                <h2
+                  className="
+                    mt-[5px]
+                    text-[clamp(32px,8vw,46px)]
+                    font-normal leading-[1.1]
+                  "
+                >
+                  {t("navMenu")}
+                </h2>
               </div>
 
-              <div className="mobile-menu-language">
+              <div className="relative z-[5] shrink-0">
                 <MobileLanguageSwitcher />
               </div>
             </div>
 
-            {/* Main navigation */}
-            <nav className="mobile-menu-links" aria-label={t("navMenu")}>
-              {navigation.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => navigateTo(item.id)}
-                  className={`mobile-menu-link ${
-                    activeSection === item.id ? "active" : ""
-                  }`}
-                  aria-current={
-                    activeSection === item.id ? "location" : undefined
-                  }
-                >
-                  <span className="mobile-menu-number">{item.number}</span>
+            {/* Navigation links */}
+            <nav
+              aria-label={t("navMenu")}
+              className="
+                flex flex-col
+                border-t border-white/[0.13]
+              "
+            >
+              {navigation.map((item) => {
+                const isActive = activeSection === item.id;
 
-                  <span className="mobile-menu-link-text">{t(item.key)}</span>
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => navigateTo(item.id)}
+                    aria-current={isActive ? "location" : undefined}
+                    className={`
+                      group flex min-h-[77px]
+                      w-full items-center gap-[15px]
 
-                  <span className="mobile-menu-arrow" aria-hidden="true">
-                  </span>
-                </button>
-              ))}
+                      border-x-0 border-t-0
+                      border-b border-white/[0.13]
+
+                      bg-transparent
+                      py-[14px] px-1
+
+                      text-left
+                      [font-family:inherit]
+                      cursor-pointer
+
+                      transition-all duration-300
+
+                      max-[380px]:min-h-[68px]
+
+                      ${
+                        isActive
+                          ? "pl-3 text-[#c8b6ec]"
+                          : "text-white hover:pl-3 hover:text-[#c8b6ec]"
+                      }
+                    `}
+                  >
+                    <span
+                      className="
+                        shrink-0 text-[11px]
+                        font-semibold text-[#a995d0]
+                      "
+                    >
+                      {item.number}
+                    </span>
+
+                    <span
+                      className="
+                        flex-1
+                        text-[clamp(25px,7vw,38px)]
+                        font-medium leading-[1.2]
+
+                        max-[380px]:text-[26px]
+                      "
+                    >
+                      {t(item.key)}
+                    </span>
+
+                    <span
+                      aria-hidden="true"
+                      className={`
+                        text-[23px] text-[#a995d0]
+
+                        transition-all duration-300
+
+                        ${
+                          isActive
+                            ? "translate-x-0 translate-y-0 opacity-100"
+                            : "-translate-x-2 translate-y-2 opacity-0 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100"
+                        }
+                      `}
+                    >
+                    </span>
+                  </button>
+                );
+              })}
             </nav>
 
             {/* Social links */}
-            <div className="mobile-menu-social">
-              <span className="mobile-menu-caption">{t("navConnect")}</span>
+            <div className="mt-9">
+              <span
+                className="
+                  text-[11px] font-semibold
+                  uppercase tracking-[2px]
+                  text-[#ac94d2]
+                "
+              >
+                {t("navConnect")}
+              </span>
 
-              <div className="mobile-social-links">
+              <div
+                className="
+                  mt-4 grid
+                  grid-cols-2 gap-[10px]
+                "
+              >
                 {socials.map((social) => (
                   <a
                     key={social.label}
@@ -218,17 +342,56 @@ const MobileNavbar = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={closeMenu}
+                    className="
+                      flex min-h-[46px]
+                      items-center justify-between
+                      rounded-xl
+
+                      border border-white/[0.1]
+                      bg-white/[0.07]
+
+                      px-[14px]
+
+                      text-[13px] text-white
+
+                      transition-all duration-300
+
+                      hover:border-[rgba(169,149,208,0.5)]
+                      hover:bg-[rgba(121,93,187,0.25)]
+                    "
                   >
                     {social.label}
-                    <span aria-hidden="true">↗</span>
+
+                    <span
+                      aria-hidden="true"
+                      className="text-[17px] text-[#a995d0]"
+                    >
+                      ↗
+                    </span>
                   </a>
                 ))}
               </div>
             </div>
 
-            {/* Bottom decoration */}
-            <div className="mobile-menu-footer">
-              <span>© {new Date().getFullYear()} Sergey Grachev</span>
+            {/* Footer */}
+            <div
+              className="
+                mt-auto flex items-center
+                justify-between gap-3
+
+                pt-10
+
+                text-[11px] text-white/45
+              "
+            >
+              <span
+                className="
+                  text-xl font-bold
+                  text-[#a995d0]
+                "
+              >
+                © {new Date().getFullYear()} Sergey Grachev
+              </span>
             </div>
           </div>
         </motion.div>
@@ -236,30 +399,123 @@ const MobileNavbar = () => {
     </AnimatePresence>
   );
 
+  // Fixed header
   const header = (
-    <header className={`mobile-nav-header ${open ? "is-open" : ""}`}>
+    <header
+      className={`
+        fixed inset-x-0 top-0 z-[1102]
+
+        hidden h-16
+        items-center justify-between
+        px-5
+
+        border-b
+
+        transition-[background-color,border-color]
+        duration-300 ease-in-out
+
+        max-[768px]:flex
+
+        ${
+          open
+            ? "border-transparent bg-transparent backdrop-blur-none"
+            : "border-white/[0.08] bg-[rgba(55,45,66,0.48)] backdrop-blur-[12px]"
+        }
+      `}
+    >
+      {/* Brand */}
       <button
         type="button"
         onClick={() => navigateTo("home")}
-        className="mobile-nav-brand"
+        className="
+          flex items-center gap-[11px]
+
+          border-0 bg-transparent p-0
+
+          text-white
+          [font-family:inherit]
+          cursor-pointer
+        "
       >
-        <span className="mobile-brand-copy">
-          <strong>Sergey Grachev</strong>
-          <small>PORTFOLIO</small>
+        <span className="flex flex-col gap-[2px]">
+          <strong className="text-sm font-semibold leading-none">
+            Sergey Grachev
+          </strong>
+
+          <small
+            className="
+              text-[9px] font-medium
+              tracking-[2px] text-[#b6a1d9]
+            "
+          >
+            PORTFOLIO
+          </small>
         </span>
       </button>
 
+      {/* Hamburger */}
       <button
         type="button"
-        className={`mobile-nav-toggle ${open ? "active" : ""}`}
         onClick={() => setOpen((previous) => !previous)}
         aria-label={open ? t("navClose") : t("navOpen")}
         aria-expanded={open}
         aria-controls="mobile-navigation-menu"
+        className="
+          relative flex h-11 w-11
+          flex-col items-center justify-center
+          gap-[6px]
+
+          rounded-xl
+          border border-white/[0.14]
+          bg-transparent
+
+          cursor-pointer
+
+          transition-colors duration-300
+
+          hover:bg-[rgba(121,93,187,0.2)]
+        "
       >
-        <span />
-        <span />
-        <span />
+        <span
+          className={`
+            block h-[2px] w-[19px]
+            rounded-full bg-white
+
+            transition-all duration-300
+
+            ${
+              open
+                ? "[transform:translateY(8px)_rotate(45deg)]"
+                : ""
+            }
+          `}
+        />
+
+        <span
+          className={`
+            block h-[2px] w-[19px]
+            rounded-full bg-white
+
+            transition-all duration-200
+
+            ${open ? "opacity-0" : "opacity-100"}
+          `}
+        />
+
+        <span
+          className={`
+            block h-[2px] w-[19px]
+            rounded-full bg-white
+
+            transition-all duration-300
+
+            ${
+              open
+                ? "[transform:translateY(-8px)_rotate(-45deg)]"
+                : ""
+            }
+          `}
+        />
       </button>
     </header>
   );

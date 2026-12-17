@@ -1,7 +1,58 @@
-* {
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme {
+  --font-oswald: "Oswald", sans-serif;
+
+  --color-page-top: #554764;
+  --color-page-bottom: #c9aeae;
+
+  --color-accent: #795dbb;
+  --color-accent-strong: #784cdd;
+  --color-accent-light: #b6a1d9;
+
+  /* Custom large-screen breakpoints */
+  --breakpoint-2_5xl: 109.375rem;
+  --breakpoint-3xl: 120.125rem;
+  --breakpoint-4xl: 160.125rem;
+}
+
+@keyframes langMenuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes portfolioArrow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@layer base {
+  * {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+  }
+
+  a {
+    text-decoration: none;
+    color: white;
+  }
 }
 
 html {
@@ -52,13 +103,21 @@ a {
   }
 }
 
+/* =====================================
+   SCROLLBAR
+===================================== */
+
 ::-webkit-scrollbar {
   width: 14px;
 }
 
 ::-webkit-scrollbar-thumb {
-  /* background: #795dbb; */
-  background: linear-gradient(rgb(133, 58, 202), rgb(142, 87, 230), rgb(177, 120, 230));
+  background: linear-gradient(
+    rgb(133, 58, 202),
+    rgb(142, 87, 230),
+    rgb(177, 120, 230)
+  );
+
   width: 60px;
 }
 

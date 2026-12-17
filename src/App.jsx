@@ -33,7 +33,7 @@ const App = () => {
 
         <Portfolio />
 
-        <section id="contact">
+        <section id="contact" className="min-[769px]:overflow-clip">
           <Contact />
         </section>
       </div>
