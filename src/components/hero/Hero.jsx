@@ -427,6 +427,8 @@ const Hero = () => {
 
             min-[2000px]:w-[15%]
             min-[2000px]:text-[22px]
+            3xl:w-[15%]
+            3xl:text-[26px]
           "
         >
           {rolesText}

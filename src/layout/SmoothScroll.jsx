@@ -1,44 +1,54 @@
-
-import { useEffect, useRef } from "react";
-
+import { useEffect, useState } from "react";
 import { ReactLenis } from "lenis/react";
-import { frame, cancelFrame } from "motion/react";
-
 import "lenis/dist/lenis.css";
 
-const SmoothScroll = ({ children }) => {
-  const lenisRef = useRef(null);
+const getWheelMultiplier = () => {
+  if (typeof window === "undefined") return 1;
+
+  const width = window.innerWidth;
+
+  if (width >= 3000) return 1.5;
+  if (width >= 1921) return 1.8;
+
+  return 1;
+};
+
+export default function SmoothScroll({ children }) {
+  const [wheelMultiplier, setWheelMultiplier] = useState(
+    () => getWheelMultiplier(),
+  );
 
   useEffect(() => {
-    const update = ({ timestamp }) => {
-      lenisRef.current?.lenis?.raf(timestamp);
+    const updateMultiplier = () => {
+      const nextMultiplier = getWheelMultiplier();
+
+      setWheelMultiplier((current) =>
+        current === nextMultiplier ? current : nextMultiplier,
+      );
     };
 
-    // Compatible with Motion 11.18.2
-    frame.update(update, true);
+    window.addEventListener("resize", updateMultiplier);
+
+    updateMultiplier();
 
     return () => {
-      cancelFrame(update);
+      window.removeEventListener("resize", updateMultiplier);
     };
   }, []);
 
   return (
     <ReactLenis
       root
-      ref={lenisRef}
       options={{
-        autoRaf: false,
-        duration: 1.1,
+        autoRaf: true,
+        lerp: 0.1,
         smoothWheel: true,
-        wheelMultiplier: 1,
-        touchMultiplier: 1,
+        wheelMultiplier,
         anchors: true,
-        syncTouch: false,
+        allowNestedScroll: true,
       }}
     >
       {children}
     </ReactLenis>
   );
-};
-
-export default SmoothScroll;
+}

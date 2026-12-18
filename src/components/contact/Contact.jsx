@@ -413,6 +413,7 @@ const Contact = () => {
         {/* Actual illustration card */}
         <div
           className="
+          contact-illustration-card
       relative flex
       aspect-square
       w-full max-w-[580px]

@@ -55,6 +55,16 @@
   background-color: #784cdd;
 }
 
+@media (min-width: 2000px) {
+  .bubbleContainer img {
+    width: 80px;
+    height: 80px;
+    border-radius: 100%;
+    object-fit: cover;
+    background-color: #784cdd;
+  }
+}
+
 /* Full-width desktop Hero breakout.
    Keep until the site-container layout is migrated. */
 

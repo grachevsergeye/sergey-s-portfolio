@@ -572,8 +572,8 @@ a {
   background-image:
     radial-gradient(
       ellipse 75% 85% at 38% 50%,
-      rgba(103, 54, 109, 0.48) 0%,
-      rgba(103, 54, 109, 0.20) 40%,
+      rgba(201, 195, 233, 0.48) 0%,
+      rgba(17, 25, 141, 0.404) 40%,
       transparent 76%
     ),
     linear-gradient(
@@ -589,7 +589,7 @@ a {
     radial-gradient(
       ellipse 75% 85% at 38% 50%,
       rgba(103, 54, 109, 0.48) 0%,
-      rgba(103, 54, 109, 0.20) 40%,
+      rgba(140, 41, 153, 0.384) 40%,
       transparent 76%
     ),
     linear-gradient(
@@ -605,7 +605,7 @@ a {
     radial-gradient(
       ellipse 75% 85% at 38% 50%,
       rgba(148, 66, 97, 0.48) 0%,
-      rgba(148, 66, 97, 0.19) 42%,
+      rgba(148, 66, 97, 0.411) 42%,
       transparent 76%
     ),
     linear-gradient(
@@ -640,12 +640,12 @@ a {
   background-image:
     radial-gradient(
       ellipse 70% 85% at 35% 50%,
-      rgba(78, 135, 156, 0.42) 0%,
+      rgba(9, 11, 107, 0.815) 0%,
       transparent 72%
     ),
     radial-gradient(
       ellipse 60% 75% at 45% 55%,
-      rgba(33, 41, 83, 0.50) 0%,
+      rgba(11, 22, 80, 0.555) 0%,
       transparent 78%
     ),
     linear-gradient(
@@ -682,4 +682,87 @@ a {
 .contact form::-webkit-scrollbar:horizontal {
   display: none;
   height: 0;
+}
+
+@media (min-width: 2000px) {
+  #faq {
+    height: auto;
+    min-height: 0;
+  }
+}
+
+/* =====================================
+   CONTACT — LARGE DESKTOP / 2K
+===================================== */
+
+@media (min-width: 2000px) {
+  /* Use more of the available viewport width */
+  .contact {
+    gap: clamp(64px, 5vw, 120px);
+    padding-inline: clamp(80px, 5vw, 140px);
+  }
+
+  /* Remove the small outer padding around the form column */
+  .contact > .cSection:first-child {
+    padding: 0;
+  }
+
+  /* Larger form */
+  .contact form {
+    width: min(30vw, 840px);
+    max-width: 100%;
+    max-height: 92svh;
+
+    gap: 24px;
+    padding: clamp(36px, 2vw, 52px);
+
+    border-radius: 32px;
+  }
+
+  .contact form .cTitle {
+    font-size: clamp(44px, 2.6vw, 60px);
+  }
+
+  .contact form .formItem {
+    gap: 12px;
+  }
+
+  .contact form label {
+    font-size: 16px;
+  }
+
+  .contact form .contact-field {
+    min-height: 54px;
+    padding: 16px;
+    font-size: 16px;
+  }
+
+  .contact form textarea.contact-field {
+    min-height: 160px;
+    max-height: 360px;
+  }
+
+  .contact form .formButton {
+    min-height: 58px;
+    padding: 16px 24px;
+    font-size: 18px;
+  }
+
+  /* Larger illustration card */
+  .contact-illustration-card {
+    width: min(45vw, 82svh, 900px);
+    max-width: 100%;
+    max-height: 82svh;
+
+    padding: clamp(40px, 3vw, 64px);
+  }
+
+  /* Make the actual SVG fill the illustration card */
+  .contact-illustration-card svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+  }
 }
