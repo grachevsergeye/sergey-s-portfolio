@@ -61,11 +61,41 @@ html {
 }
 
 body {
-  background: linear-gradient(to bottom, #554764, #c9aeae);
-  color: white;
+  background: #08070b;
+  color: #f4f0fa;
   font-family: Oswald;
   min-height: 100vh;
   overflow-x: hidden;
+}
+
+/* Preserve the existing Portfolio appearance */
+#portfolio {
+  background: linear-gradient(to bottom, #554764, #c9aeae);
+}
+
+/* =====================================
+   HERO — DARK CINEMATIC BACKGROUND
+===================================== */
+
+#home .hero {
+  background:
+    radial-gradient(
+      ellipse at 58% 65%,
+      rgba(121, 93, 187, 0.20),
+      transparent 43%
+    ),
+    radial-gradient(
+      ellipse at 85% 15%,
+      rgba(161, 123, 229, 0.08),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #0b0910 0%,
+      #17131b 100%
+    );
+
+  color: var(--text-primary);
 }
 
 a {
@@ -161,4 +191,495 @@ a {
     height: auto;
     min-height: 100svh;
   }
+}
+
+/* =====================================
+   FAQ — FULL WIDTH, CONTENT-DRIVEN HEIGHT
+===================================== */
+
+#faq {
+  width: 100vw;
+  max-width: none;
+
+  /* Override the global 100vh section height. */
+  height: auto;
+  min-height: 100svh;
+
+  /* Break out of the centered site-container. */
+  margin-left: calc(50% - 50vw);
+}
+
+:root {
+  --surface-dark: #08070b;
+  --surface-hero: #0b0910;
+  --surface-services: #100d15;
+  --surface-plum: #17131b;
+  --surface-raised: #211a2b;
+
+  --text-primary: #f4f0fa;
+  --text-muted: rgba(244, 240, 250, 0.62);
+
+  --accent-purple: #795dbb;
+  --accent-lavender: #a17be5;
+  --accent-light: #b6a1d9;
+}
+
+/* =====================================
+   SERVICES — DEEP PLUM
+===================================== */
+
+#services .services {
+  background:
+    radial-gradient(
+      ellipse at 85% 50%,
+      rgba(121, 93, 187, 0.16),
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      #100d15,
+      #17131b
+    );
+
+  color: var(--text-primary);
+}
+
+#services .service {
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: #1b1720;
+  color: var(--text-primary);
+
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+#services .service:hover {
+  background: #241c2d;
+  border-color: rgba(161, 123, 229, 0.4);
+  transform: translateY(-2px);
+}
+
+#services .service[data-active="true"] {
+  background: linear-gradient(
+    120deg,
+    #30233e,
+    #211a2b
+  );
+
+  border-color: rgba(161, 123, 229, 0.65);
+
+  box-shadow:
+    0 10px 35px rgba(120, 76, 221, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+
+/* =====================================
+   CONTACT + FULL-WIDTH FOOTER REVEAL
+===================================== */
+
+.contact-footer-stage {
+  --footer-height: clamp(360px, 64svh, 680px);
+
+  position: relative;
+  isolation: isolate;
+
+  width: 100vw;
+  max-width: none;
+
+  /* Break out of the centered site-container */
+  margin-left: calc(50% - 50vw);
+}
+
+/* Contact panel sits in front of the footer */
+.contact-footer-panel {
+  position: relative;
+  z-index: 20;
+
+  width: 100%;
+  height: 100svh;
+  min-height: 100svh;
+
+  margin-bottom: calc(-1 * var(--footer-height));
+
+  background: #100d15;
+  color: #f4f0fa;
+}
+
+/* Footer remains behind Contact */
+.footer-reveal {
+  position: sticky;
+  top: calc(100svh - var(--footer-height));
+
+  z-index: 0;
+
+  width: 100%;
+  height: var(--footer-height);
+}
+
+/* Scroll distance for revealing the footer */
+.contact-footer-tail {
+  height: var(--footer-height);
+}
+
+/* Mobile: normal document flow */
+@media (max-width: 768px) {
+  .contact-footer-stage {
+    --footer-height: 360px;
+  }
+
+  .contact-footer-panel {
+    height: auto;
+    min-height: 100svh;
+
+    margin-bottom: 0;
+  }
+
+  .footer-reveal {
+    position: relative;
+    top: auto;
+  }
+
+  .contact-footer-tail {
+    height: 0;
+  }
+}
+
+/* =====================================
+   CONTACT — DARK FORM FIELDS
+===================================== */
+
+.contact .contact-field {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+
+  background: #0d0a11;
+  color: #f4f0fa;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.contact .contact-field::placeholder {
+  color: rgba(244, 240, 250, 0.35);
+}
+
+.contact .contact-field:focus {
+  border-color: rgba(161, 123, 229, 0.7);
+  outline: none;
+
+  box-shadow: 0 0 0 2px rgba(161, 123, 229, 0.2);
+}
+
+/* Contact background */
+.contact {
+  width: 100%;
+  min-width: 0;
+
+  background: #100d15;
+  color: #f4f0fa;
+}
+
+.contact .cSection:first-child {
+  background: transparent;
+}
+
+/* Illustration panel */
+.contact .cSection:last-child {
+  border: 1px solid rgba(255, 255, 255, 0.10);
+
+  background: #211a2b;
+
+  box-shadow:
+    0 15px 60px rgba(0, 0, 0, 0.18);
+}
+
+/* Form surface */
+.contact form {
+  border: 1px solid rgba(255, 255, 255, 0.10);
+
+  background: #17131b;
+
+  box-shadow:
+    0 20px 70px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =====================================
+   CONTACT — FOOTER SCROLL CUE
+===================================== */
+
+.contact-footer-panel {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Soft full-width purple light */
+.contact-footer-panel::before {
+  content: "";
+
+  position: absolute;
+  inset: auto 0 0;
+
+  height: 110px;
+
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(161, 123, 229, 0.28),
+      transparent 72%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent,
+      rgba(121, 93, 187, 0.12)
+    );
+}
+
+/* Bright edge that hints at more content below */
+.contact-footer-panel::after {
+  content: "";
+
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  height: 0.5px;
+
+  z-index: 1;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(121, 93, 187, 0.6) 15%,
+    #b6a1d9 50%,
+    rgba(121, 93, 187, 0.6) 85%,
+    transparent 100%
+  );
+
+  box-shadow:
+    0 0 12px rgba(161, 123, 229, 0.65),
+    0 0 35px rgba(121, 93, 187, 0.45);
+
+  animation: footerGlowPulse 3s ease-in-out infinite;
+}
+
+@keyframes footerGlowPulse {
+  0%, 100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-footer-panel::after {
+    animation: none;
+    opacity: 0.8;
+  }
+}
+
+/* Keep Contact content above the decorative glow. */
+.contact-footer-panel > .contact {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+}
+
+/* =====================================
+   SERVICES — FULL VIEWPORT WIDTH
+===================================== */
+
+#services {
+  position: relative;
+
+  width: 100vw;
+  max-width: none;
+
+  /* Break out of site-container */
+  margin-left: calc(50% - 50vw);
+
+  /* Remove conflicting positioning */
+  left: auto;
+  transform: none;
+
+  padding-left: 0;
+  padding-right: 0;
+}
+
+#services > .services {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+}
+
+@media (max-width: 768px) {
+  #services {
+    height: auto;
+    min-height: 100svh;
+  }
+
+  #services > .services {
+    height: auto;
+    min-height: 100svh;
+  }
+}
+
+/* =====================================
+   PORTFOLIO — DARK CINEMATIC PROJECTS
+===================================== */
+
+/* Overall Portfolio background */
+#portfolio {
+  background: #08070b;
+}
+
+/* Introduction panel */
+#portfolio .pIntro {
+  background:
+    radial-gradient(
+      ellipse at 78% 28%,
+      rgba(161, 123, 229, 0.20),
+      transparent 42%
+    ),
+    linear-gradient(
+      135deg,
+      #0b0910 0%,
+      #17131b 100%
+    );
+}
+
+/* Shared project-panel background */
+#portfolio .project-item {
+  background-color: #0b0910;
+  background-repeat: no-repeat;
+}
+
+/* 01 — Violet */
+#portfolio .project-theme-1 {
+  background-image:
+    radial-gradient(
+      ellipse 75% 85% at 38% 50%,
+      rgba(103, 54, 109, 0.48) 0%,
+      rgba(103, 54, 109, 0.20) 40%,
+      transparent 76%
+    ),
+    linear-gradient(
+      135deg,
+      #0b0910 0%,
+      #17131b 100%
+    );
+}
+
+/* 02 — Violet */
+#portfolio .project-theme-2 {
+  background-image:
+    radial-gradient(
+      ellipse 75% 85% at 38% 50%,
+      rgba(103, 54, 109, 0.48) 0%,
+      rgba(103, 54, 109, 0.20) 40%,
+      transparent 76%
+    ),
+    linear-gradient(
+      135deg,
+      #0b0910 0%,
+      #17131b 100%
+    );
+}
+
+/* 03 — Burgundy */
+#portfolio .project-theme-3 {
+  background-image:
+    radial-gradient(
+      ellipse 75% 85% at 38% 50%,
+      rgba(148, 66, 97, 0.48) 0%,
+      rgba(148, 66, 97, 0.19) 42%,
+      transparent 76%
+    ),
+    linear-gradient(
+      135deg,
+      #0b0910 0%,
+      #17131b 100%
+    );
+}
+
+/* 04 — Teal + lavender */
+#portfolio .project-theme-4 {
+  background-image:
+    radial-gradient(
+      ellipse 65% 85% at 34% 50%,
+      rgba(78, 135, 156, 0.43) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 55% 65% at 45% 45%,
+      rgba(171, 144, 202, 0.30) 0%,
+      transparent 74%
+    ),
+    linear-gradient(
+      135deg,
+      #0b0910 0%,
+      #17131b 100%
+    );
+}
+
+/* 05 — Teal + midnight blue */
+#portfolio .project-theme-5 {
+  background-image:
+    radial-gradient(
+      ellipse 70% 85% at 35% 50%,
+      rgba(78, 135, 156, 0.42) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 60% 75% at 45% 55%,
+      rgba(33, 41, 83, 0.50) 0%,
+      transparent 78%
+    ),
+    linear-gradient(
+      135deg,
+      #0b0910 0%,
+      #17131b 100%
+    );
+}
+
+/* 06 — Teal + dusty rose */
+#portfolio .project-theme-6 {
+  background-image:
+    radial-gradient(
+      ellipse 70% 85% at 35% 50%,
+      rgba(78, 135, 156, 0.42) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 60% 75% at 45% 48%,
+      rgba(201, 174, 174, 0.30) 0%,
+      transparent 76%
+    ),
+    linear-gradient(
+      135deg,
+      #0b0910 0%,
+      #17131b 100%
+    );
+}
+
+.contact form {
+  overflow-x: hidden;
+}
+
+.contact form::-webkit-scrollbar:horizontal {
+  display: none;
+  height: 0;
 }

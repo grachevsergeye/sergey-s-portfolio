@@ -101,9 +101,9 @@ const panelClasses = `
 
   min-[769px]:h-screen
   min-[769px]:min-h-screen
-min-[769px]:w-screen
-min-[769px]:min-w-[100vw]
-min-[769px]:flex-[0_0_100vw]
+  min-[769px]:w-screen
+  min-[769px]:min-w-[100vw]
+  min-[769px]:flex-[0_0_100vw]
 
   min-[769px]:flex-row
   min-[769px]:items-center
@@ -123,11 +123,12 @@ min-[769px]:flex-[0_0_100vw]
 `;
 
 const projectBackgrounds = {
-  1: "min-[769px]:bg-[linear-gradient(to_right,transparent,#67366d)]",
-  2: "min-[769px]:bg-[linear-gradient(to_right,transparent,#944261)]",
-  3: "min-[769px]:bg-[linear-gradient(to_right,#4e879c,#ab90ca)]",
-  4: "min-[769px]:bg-[linear-gradient(to_right,#4e879c,#212953)]",
-  5: "min-[769px]:bg-[linear-gradient(to_right,#4e879c,#c9aeae)]",
+  1: "project-theme-1",
+  2: "project-theme-2",
+  3: "project-theme-3",
+  4: "project-theme-4",
+  5: "project-theme-5",
+  6: "project-theme-6",
 };
 
 /* =====================================
@@ -356,7 +357,7 @@ const PortfolioIntro = ({ projectCount }) => {
    INDIVIDUAL PROJECT
 ===================================== */
 
-const ListItem = ({ item, scrollVelocity }) => {
+const ListItem = ({ item, scrollVelocity, isPortfolioActive }) => {
   const { t } = useTranslation();
   const ref = useRef(null);
 
@@ -449,8 +450,9 @@ const ListItem = ({ item, scrollVelocity }) => {
   });
 
   useEffect(() => {
-    // No scroll parallax on mobile or when reduced motion is requested.
+    // Stop listening to scrolling when Portfolio isn't visible.
     if (
+      !isPortfolioActive ||
       isMobile ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
@@ -459,11 +461,8 @@ const ListItem = ({ item, scrollVelocity }) => {
     }
 
     const unsubscribe = scrollVelocity.on("change", (velocity) => {
-      // Normalize velocity and limit movement to 18px.
       const normalized = Math.max(-1, Math.min(1, velocity / 1400));
 
-      // Downward scrolling = right.
-      // Upward scrolling = left.
       scrollImageOffset.set(normalized * 18);
     });
 
@@ -471,7 +470,7 @@ const ListItem = ({ item, scrollVelocity }) => {
       unsubscribe();
       scrollImageOffset.set(0);
     };
-  }, [isMobile, scrollVelocity, scrollImageOffset]);
+  }, [isPortfolioActive, isMobile, scrollVelocity, scrollImageOffset]);
 
   // Combine mouse parallax and scroll parallax.
   // Both transformations affect the screenshot only.
@@ -500,7 +499,11 @@ const ListItem = ({ item, scrollVelocity }) => {
     3D PROJECT IMAGE
 ===================================== */}
 
-      <motion.div
+      <motion.a
+        href={item.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Preview ${item.title}`}
         variants={imageAnimation}
         initial="initial"
         animate={isInView ? "animate" : "initial"}
@@ -508,28 +511,31 @@ const ListItem = ({ item, scrollVelocity }) => {
           perspective: 800,
         }}
         className="
-    pImg
-    relative isolate
-
-    aspect-[16/9] w-full
-    max-h-[260px]
+    pImg relative isolate block
+    aspect-[16/10] w-full
+    max-h-[320px]
+    cursor-pointer
 
     min-[769px]:h-auto
-    min-[769px]:max-h-[65vh]
+    min-[769px]:max-h-[72vh]
     min-[769px]:min-w-0
-    min-[769px]:flex-[0_1_40%]
+    min-[769px]:flex-[0_1_46%]
     min-[769px]:aspect-[16/10]
-    min-[769px]:w-[40%]
-    min-[769px]:max-w-[760px]
+    min-[769px]:w-[46%]
+    min-[769px]:max-w-[900px]
 
-    min-[1025px]:flex-[0_1_auto]
-    min-[1025px]:w-[min(40%,760px)]
-    min-[1025px]:max-h-[min(62vh,700px)]
+    min-[1025px]:flex-[0_1_48%]
+    min-[1025px]:w-[min(48%,900px)]
+    min-[1025px]:max-h-[min(76vh,800px)]
 
-    min-[2000px]:basis-[42%]
-    min-[2000px]:w-[42%]
-    min-[2000px]:max-w-[900px]
-    min-[2000px]:max-h-[68vh]
+    min-[2000px]:basis-[46%]
+    min-[2000px]:w-[46%]
+    min-[2000px]:max-w-[1050px]
+    min-[2000px]:max-h-[78vh]
+
+    focus-visible:outline-2
+    focus-visible:outline-offset-4
+    focus-visible:outline-white
   "
       >
         <motion.div
@@ -542,20 +548,20 @@ const ListItem = ({ item, scrollVelocity }) => {
             transformStyle: "preserve-3d",
           }}
           className="
-    group absolute inset-0
-    overflow-hidden rounded-[14px]
-    bg-[#211d30]
+      group absolute inset-0
+      overflow-hidden rounded-[14px]
+      bg-[#211d30]
 
-    ring-1 ring-white/15
-    will-change-transform
+      ring-1 ring-white/15
+      will-change-transform
 
-    min-[769px]:rounded-[20px]
-  "
+      min-[769px]:rounded-[20px]
+    "
         >
           {/* Screenshot */}
           <motion.img
             src={item.img}
-            alt={item.title}
+            alt=""
             draggable="false"
             style={{
               x: imageTranslateX,
@@ -569,93 +575,76 @@ const ListItem = ({ item, scrollVelocity }) => {
               ease: [0.23, 1, 0.32, 1],
             }}
             className="
-  absolute left-[-2%] top-[-2%]
-  block h-[106%] w-[104%]
-  object-cover
-  select-none
-  will-change-transform
-"
+        absolute left-[-2%] top-[-2%]
+        block h-[106%] w-[104%]
+        object-cover
+        select-none
+        will-change-transform
+      "
           />
 
           {/* Project number */}
           <div
             className="
-      pointer-events-none
-      absolute left-5 top-5 z-10
+        max-[768px]:hidden
+        pointer-events-none
+        absolute left-5 top-5 z-10
 
-      rounded-full
-      border border-white/20
-      bg-[#211d30]/65
+        rounded-full
+        border border-white/20
+        bg-[#211d30]/65
 
-      px-3 py-2
+        px-3 py-2
+        text-[10px] font-semibold
+        tracking-[0.16em]
+        text-white/90
 
-      text-[10px] font-semibold
-      tracking-[0.16em]
-      text-white/90
-
-      backdrop-blur-md
-    "
+        backdrop-blur-md
+      "
           >
             PROJECT / {String(item.id).padStart(2, "0")}
           </div>
 
-          {/* Preview button: same destination as View Project */}
-          <a
-            href={item.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Preview ${item.title}`}
+          {/* Visual Preview label */}
+          <span
+            aria-hidden="true"
             className="
-      absolute bottom-5 right-5 z-20
+        pointer-events-none
+        absolute bottom-5 right-5 z-20
 
-      flex items-center gap-3
+        flex items-center gap-3
 
-      translate-y-2 opacity-0
+        translate-y-2 opacity-0
 
-      rounded-xl
-      border border-white/20
-      bg-[#795dbb]/90
+        rounded-xl
+        border border-white/20
+        bg-[#795dbb]/90
 
-      px-5 py-3
+        px-5 py-3
 
-      text-xs font-semibold
-      uppercase tracking-[0.12em]
-      text-white
+        text-xs font-semibold
+        uppercase tracking-[0.12em]
+        text-white
 
-      backdrop-blur-md
+        backdrop-blur-md
 
-      transition-all duration-300
+        transition-all duration-300
 
-      group-hover:translate-y-0
-      group-hover:opacity-100
+        group-hover:translate-y-0
+        group-hover:opacity-100
 
-      hover:bg-[#9475d0]
+        group-hover:bg-[#9475d0]
 
-      focus-visible:translate-y-0
-      focus-visible:opacity-100
-      focus-visible:outline-2
-      focus-visible:outline-white
-      focus-visible:outline-offset-2
-
-      max-[768px]:hidden
-    "
+        max-[768px]:hidden
+      "
           >
             Preview
-            <span
-              aria-hidden="true"
-              className="
-        text-base
-        transition-transform duration-300
-
-        group-hover:translate-x-1
-        group-hover:-translate-y-1
-      "
-            >
+            <span className="text-base transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
               ↗
             </span>
-          </a>
+          </span>
         </motion.div>
-      </motion.div>
+      </motion.a>
 
       {/* Project information */}
       <motion.div
@@ -811,34 +800,41 @@ const Portfolio = () => {
     {
       id: 1,
       img: "/p1.png",
+      title: "Website for CSRDP",
+      desc: t("first1"),
+      link: "https://csrdp.host/",
+    },
+    {
+      id: 2,
+      img: "/p2.png",
       title: "GeePrice scraping App",
       desc: t("first"),
       link: "https://github.com/grachevsergeye/GeePriceApp",
     },
     {
-      id: 2,
-      img: "/p2.png",
+      id: 3,
+      img: "/p3.png",
       title: "Url Shortener System",
       desc: t("sec"),
       link: "https://github.com/grachevsergeye/ShortnrApp",
     },
     {
-      id: 3,
-      img: "/p3.png",
+      id: 4,
+      img: "/p4.png",
       title: "GET Recipe App",
       desc: t("third"),
       link: "https://github.com/grachevsergeye/GET-Recipe-App",
     },
     {
-      id: 4,
-      img: "/p4.png",
+      id: 5,
+      img: "/p5.png",
       title: "Twyford Rockets Project",
       desc: t("fourth"),
       link: "https://github.com/grachevsergeye/twyford-rockets-landing",
     },
     {
-      id: 5,
-      img: "/p5.png",
+      id: 6,
+      img: "/p6.png",
       title: "Real-time Chat Application",
       desc: t("fifth"),
       link: "https://github.com/grachevsergeye/SergoChatApp",
@@ -997,7 +993,12 @@ const Portfolio = () => {
         <PortfolioIntro projectCount={items.length} />
 
         {items.map((item) => (
-          <ListItem item={item} key={item.id} scrollVelocity={scrollVelocity} />
+          <ListItem
+            item={item}
+            key={item.id}
+            scrollVelocity={scrollVelocity}
+            isPortfolioActive={portfolioEntered}
+          />
         ))}
       </motion.div>
 

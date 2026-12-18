@@ -25,6 +25,7 @@ i18n.use(initReactI18next).init({
                 brand: "Branding",
                 proj: "Projects completed",
                 happy: "Happy clients",
+                first1: "The website is built using React/React Motion, has server-side analytics, SEO is configured, and there are multiple themes and languages.☁️☁️☁️",
                 first: "💜💜💜GeePrice is a price scraper app to fetch some data from amazon and other sites to find out about prices, discounts, basic information and so on using brightdata.",
                 sec: "This is a full-stack URL shortener using React JS, Tailwind CSS, Supabase, and ShadCN UI.",
                 third: "Project where you can search for random recipes with edamam API. This project has a responsive design where the app can redirect you to YouTube to view the recipe you want. You can also add favorite recipe to your 'Favorites'.",
@@ -51,7 +52,41 @@ i18n.use(initReactI18next).init({
                 portfolioIntroEyebrow: "SELECTED WORK",
                 portfolioIntroTitle: "My Portfolio.",
                 portfolioIntroSubtitle: "Feel free to check them out.",
-                portfolioIntroHint: "Scroll to explore"
+                portfolioIntroHint: "Scroll to explore",
+                faqEyebrow: "QUESTIONS",
+                faqTitle: "Before you",
+                faqTitleAccent: "ask.",
+                faqDescription: "A few useful details about working together, from the first conversation to the finished result.",
+                faqContactPrompt: "Still have something on your mind?",
+                faqContactLink: "Let's talk",
+
+                faqQuestion1: "What kind of projects do you take on?",
+                faqAnswer1: "I work on custom websites and web applications, 3D modelling, and brand identity. We can focus on one area or combine them, depending on what your project needs.",
+
+                faqQuestion2: "How does a project usually start?",
+                faqAnswer2: "We begin with a conversation about your goals, audience, content, and required features. Once the scope is clear, I can suggest an approach and outline the next steps.",
+
+                faqQuestion3: "Will my website work on mobile?",
+                faqAnswer3: "Yes. Responsive layouts are part of the build, not an afterthought. I check how pages behave across common screen sizes and adjust the layout for smaller screens.",
+
+                faqQuestion4: "Can you redesign or improve an existing website?",
+                faqAnswer4: "Absolutely. I can review the current site and code, identify what can be kept, and discuss whether a redesign, targeted improvements, or a rebuild makes the most sense.",
+
+                faqQuestion5: "What technologies do you use?",
+                faqAnswer5: "Depending on the project, I work with React, JavaScript, Node.js, Express, MongoDB, Tailwind CSS, and Figma. The stack is chosen around the requirements, not just the trend.",
+
+                faqQuestion6: "Can I request changes during development?",
+                faqAnswer6: "Of course. Feedback is part of the process, and we can agree on review points as the project progresses. Larger changes to the original scope may affect timing or the estimate.",
+
+                faqQuestion7: "How long does a project take?",
+                faqAnswer7: "It depends on the size, functionality, content, and complexity. After we discuss the brief, I can give you a more realistic timeline for your particular project.",
+
+                faqQuestion8: "How much does a website or app cost?",
+                faqAnswer8: "There isn't one fixed price for every project. The estimate depends on the scope, design, functionality, and integrations. Share what you're planning, and I'll help define a suitable scope and estimate.",
+                footerRights: "All rights reserved",
+                footerSocialsLabel: "Social media",
+                footerBuiltWith: "Built with React & Motion",
+                footerBackToTop: "Back to top",
             },
         },
         es: {
@@ -73,6 +108,7 @@ i18n.use(initReactI18next).init({
                 brand: "Marca de las cosas",
                 proj: "Proyección completa",
                 happy: "Clientes felices",
+                first1: "El sitio web está construido con React/React Motion, tiene análisis del lado del servidor, SEO configurado y hay múltiples temas e idiomas.☁️☁️☁️",
                 first: "💜💜💜GeePrice es una aplicación de extracción de precios que permite obtener datos de Amazon y otros sitios para conocer precios, descuentos, información básica, etc., utilizando brightdata.",
                 sec: "Este es un acortador de URL completo que utiliza React JS, Tailwind CSS, Supabase y ShadCN UI.",
                 third: "Proyecto donde puedes buscar recetas aleatorias con la API de edamame. Este proyecto tiene un diseño responsivo que permite que la aplicación te redirija a YouTube para ver la receta que buscas. También puedes añadir tu receta favorita a tus 'Favoritos'.",
@@ -100,6 +136,40 @@ i18n.use(initReactI18next).init({
                 portfolioIntroTitle: "Mi portafolio.",
                 portfolioIntroSubtitle: "No dudes en echarles un vistazo.",
                 portfolioIntroHint: "Desliza para explorar",
+                faqEyebrow: "QUESTIONS",
+                faqTitle: "Before you",
+                faqTitleAccent: "ask.",
+                faqDescription: "A few useful details about working together, from the first conversation to the finished result.",
+                faqContactPrompt: "Still have something on your mind?",
+                faqContactLink: "Let's talk",
+
+                faqQuestion1: "What kind of projects do you take on?",
+                faqAnswer1: "I work on custom websites and web applications, 3D modelling, and brand identity. We can focus on one area or combine them, depending on what your project needs.",
+
+                faqQuestion2: "How does a project usually start?",
+                faqAnswer2: "We begin with a conversation about your goals, audience, content, and required features. Once the scope is clear, I can suggest an approach and outline the next steps.",
+
+                faqQuestion3: "Will my website work on mobile?",
+                faqAnswer3: "Yes. Responsive layouts are part of the build, not an afterthought. I check how pages behave across common screen sizes and adjust the layout for smaller screens.",
+
+                faqQuestion4: "Can you redesign or improve an existing website?",
+                faqAnswer4: "Absolutely. I can review the current site and code, identify what can be kept, and discuss whether a redesign, targeted improvements, or a rebuild makes the most sense.",
+
+                faqQuestion5: "What technologies do you use?",
+                faqAnswer5: "Depending on the project, I work with React, JavaScript, Node.js, Express, MongoDB, Tailwind CSS, and Figma. The stack is chosen around the requirements, not just the trend.",
+
+                faqQuestion6: "Can I request changes during development?",
+                faqAnswer6: "Of course. Feedback is part of the process, and we can agree on review points as the project progresses. Larger changes to the original scope may affect timing or the estimate.",
+
+                faqQuestion7: "How long does a project take?",
+                faqAnswer7: "It depends on the size, functionality, content, and complexity. After we discuss the brief, I can give you a more realistic timeline for your particular project.",
+
+                faqQuestion8: "How much does a website or app cost?",
+                faqAnswer8: "There isn't one fixed price for every project. The estimate depends on the scope, design, functionality, and integrations. Share what you're planning, and I'll help define a suitable scope and estimate.",
+                footerRights: "Todos los derechos reservados",
+                footerSocialsLabel: "Redes sociales",
+                footerBuiltWith: "Creado con React y Motion",
+                footerBackToTop: "Volver arriba",
             },
         },
         ru: {
@@ -121,6 +191,7 @@ i18n.use(initReactI18next).init({
                 brand: "Брендинг",
                 proj: "Завершенные проекты",
                 happy: "Довольные клиенты",
+                first1: "Website создан с использованием React/React Motion, с серверной стороны есть аналитика, настроен SEO, есть нескольких тем и языков.☁️☁️☁️",
                 first: "💜💜💜GeePrice — это приложение для сбора данных на Amazon.com о ценах, скидках, базовой информации и т. д. с помощью brightdata.",
                 sec: "Это полнофункциональный инструмент для сокращения URL-адресов, использующий React JS, Tailwind CSS, Supabase и ShadCN UI.",
                 third: "Проект, в котором вы можете искать случайные рецепты с помощью API edamam. Этот проект имеет адаптивный дизайн, в котором приложение может перенаправить вас на YouTube для просмотра нужного вам рецепта. Вы также можете добавить любимый рецепт в «Избранное».",
@@ -148,6 +219,40 @@ i18n.use(initReactI18next).init({
                 "portfolioIntroTitle": "Моё портфолио.",
                 portfolioIntroSubtitle: "Буду рад, если вы посмотрите мои проекты.",
                 portfolioIntroHint: "Листайте, чтобы посмотреть",
+                "faqEyebrow": "ВОПРОСЫ",
+                faqTitle: "Прежде чем",
+                faqTitleAccent: "спросить.",
+                faqDescription: "Несколько важных деталей о нашей работе: от обсуждения до готового результата.",
+                faqContactPrompt: "Остались вопросы?",
+                faqContactLink: "Давайте обсудим",
+
+                faqQuestion1: "С какими проектами вы работаете?",
+                faqAnswer1: "Я занимаюсь разработкой сайтов и веб-приложений, 3D-моделированием и созданием фирменного стиля. Можно сосредоточиться на одном направлении или объединить несколько — в зависимости от задач проекта.",
+
+                faqQuestion2: "С чего обычно начинается проект?",
+                faqAnswer2: "Сначала мы обсуждаем ваши цели, аудиторию, контент и необходимые функции. Когда задачи становятся понятны, я предлагаю подход к реализации и определяю дальнейшие шаги.",
+
+                faqQuestion3: "Будет ли сайт корректно работать на телефонах?",
+                faqAnswer3: "Да. Адаптивность — обязательная часть разработки, а не дополнительная опция. Я проверяю отображение страниц на разных размерах экранов и адаптирую интерфейс для мобильных устройств.",
+
+                faqQuestion4: "Можно ли обновить или доработать существующий сайт?",
+                faqAnswer4: "Конечно. Я могу изучить текущий сайт и его код, определить, что можно сохранить, и обсудить, что будет лучше: редизайн, отдельные улучшения или полная переработка.",
+
+                faqQuestion5: "Какие технологии вы используете?",
+                faqAnswer5: "В зависимости от проекта я работаю с React, JavaScript, Node.js, Express, MongoDB, Tailwind CSS и Figma. Технологии выбираются исходя из требований проекта, а не просто из-за их популярности.",
+
+                faqQuestion6: "Можно ли вносить изменения в процессе разработки?",
+                faqAnswer6: "Конечно. Обратная связь — часть процесса, и мы можем заранее согласовать этапы проверки. Более крупные изменения первоначальных требований могут повлиять на сроки и оценку стоимости.",
+
+                faqQuestion7: "Сколько времени занимает разработка?",
+                faqAnswer7: "Это зависит от объёма работы, функциональности, готовности контента и сложности проекта. После обсуждения требований я смогу предложить более реалистичные сроки.",
+
+                faqQuestion8: "Сколько стоит разработка сайта или приложения?",
+                faqAnswer8: "Единой фиксированной цены для всех проектов нет. Стоимость зависит от объёма работы, дизайна, функциональности и интеграций. Расскажите о своей идее, и мы определим подходящий объём работ и оценку стоимости.",
+                footerRights: "Все права защищены",
+                footerSocialsLabel: "Социальные сети",
+                footerBuiltWith: "Создано с помощью React и Motion",
+                footerBackToTop: "Наверх",
             },
         },
     },

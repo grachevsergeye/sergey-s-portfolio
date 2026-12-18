@@ -349,22 +349,24 @@ const Hero = () => {
           initial="initial"
           animate="animate"
           className="
-            follow flex flex-col gap-[10px]
-            rounded-br-[10px]
-            bg-accent p-3
+  follow relative flex flex-col
+  items-center gap-[10px]
 
-            max-[768px]:hidden
+  rounded-br-[10px]
+  bg-accent p-3
 
-            min-[2000px]:gap-3
-            min-[2000px]:p-3
+  max-[768px]:hidden
 
-            min-[2000px]:absolute
-            min-[2000px]:top-0
-            min-[2000px]:right-[30px]
-            min-[2000px]:left-auto
-            min-[2000px]:z-20
-            min-[2000px]:mr-0
-          "
+  min-[2000px]:gap-3
+  min-[2000px]:p-3
+
+  min-[2000px]:absolute
+  min-[2000px]:top-0
+  min-[2000px]:right-[30px]
+  min-[2000px]:left-auto
+  min-[2000px]:z-20
+  min-[2000px]:mr-0
+"
         >
           {[
             ["github.png", "GitHub", "https://github.com/grachevsergeye"],
@@ -400,19 +402,13 @@ const Hero = () => {
 
           <motion.div
             variants={followVariants}
-            className="followTextContainer h-5 w-5"
+            className="
+    follow-caption-container
+    flex h-5 w-5
+    items-center justify-center
+    overflow-visible
+  "
           >
-            <div
-              className="
-                followText flex h-full w-max
-                ml-[-2.7rem] mt-[2.5rem] translate-y-[0px]
-                rotate-90 items-center
-                rounded-br-[10px]
-                bg-accent-strong px-2 text-xs
-              "
-            >
-              {t("cof")}
-            </div>
           </motion.div>
         </motion.div>
 

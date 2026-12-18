@@ -1,39 +1,47 @@
 /* =====================================
-   DESKTOP SERVICES SECTION
+   SERVICES — FULL VIEWPORT WIDTH
 ===================================== */
 
 @media (min-width: 769px) {
   .site-container > #services {
     position: relative;
 
-    width: 100%;
+    /* Break out of site-container at ALL desktop sizes */
+    width: 100vw;
     max-width: none;
 
     height: 100vh;
     min-height: 100vh;
 
-    margin: 0;
+    /* Align the section with the viewport edges */
+    margin-left: calc(50% - 50vw);
+    margin-right: 0;
+
     padding: 0;
 
     scroll-margin-top: 0;
   }
+
+  .site-container > #services > .services {
+    width: 100%;
+    max-width: none;
+    min-height: 100%;
+  }
 }
 
-/* =====================================
-   ULTRAWIDE SERVICES SECTION
-===================================== */
-
-@media (min-width: 2000px) {
+/* Mobile */
+@media (max-width: 768px) {
   .site-container > #services {
-    position: relative;
-
-    width: 100vw;
-    max-width: 100vw;
-
-    height: 100vh;
-    min-height: 100vh;
-
-    margin-left: calc(50% - 50vw);
+    width: 100%;
+    height: auto;
+    min-height: 100svh;
+    margin: 0;
     padding: 0;
+  }
+
+  .site-container > #services > .services {
+    width: 100%;
+    height: auto;
+    min-height: 100svh;
   }
 }
