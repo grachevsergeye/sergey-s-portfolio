@@ -120,8 +120,12 @@ const FAQ = () => {
       >
         {/* LEFT INTRODUCTION */}
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, x: -45, y: 15 }}
+          animate={
+            isInView
+              ? { opacity: 1, x: 0, y: 0 }
+              : { opacity: 0, x: -45, y: 15 }
+          }
           transition={revealTransition}
           className="
             flex flex-col items-start
@@ -250,21 +254,47 @@ const FAQ = () => {
             return (
               <motion.article
                 key={item.id}
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+                initial={
+                  shouldReduceMotion
+                    ? false
+                    : { opacity: 0, x: 38, y: 12, scale: 0.985 }
+                }
                 animate={
-                  isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }
+                  isInView
+                    ? { opacity: 1, x: 0, y: 0, scale: 1 }
+                    : { opacity: 0, x: 38, y: 12, scale: 0.985 }
                 }
                 transition={{
                   ...revealTransition,
-                  delay: shouldReduceMotion ? 0 : index * 0.07,
+                  duration: shouldReduceMotion ? 0 : 0.65,
+                  delay: shouldReduceMotion ? 0 : index * 0.08,
                 }}
                 className="
+                  relative
                   border-b border-white/15
                   transition-colors duration-300
 
                   hover:border-accent/60
                 "
               >
+                <motion.span
+                  aria-hidden="true"
+                  className="
+    pointer-events-none
+    absolute inset-y-0 left-0
+    w-[2px]
+    origin-top
+    bg-[#a17be5]
+  "
+                  animate={{
+                    scaleY: isOpen ? 1 : 0,
+                    opacity: isOpen ? 1 : 0,
+                  }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0 : 0.3,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                />
                 {/* QUESTION BUTTON */}
                 <button
                   id={questionId}
@@ -298,8 +328,10 @@ const FAQ = () => {
                       mt-1 shrink-0
                       text-[10px] font-semibold
                       tracking-[0.12em]
+                      ml-1.5
 
                       min-[769px]:mt-0
+                      min-[769px]:ml-2
                       min-[769px]:text-xs
 
                       ${isOpen ? "text-accent-light" : "text-white/35"}
@@ -375,14 +407,17 @@ const FAQ = () => {
                       initial={{
                         height: 0,
                         opacity: 0,
+                        y: -6,
                       }}
                       animate={{
                         height: "auto",
                         opacity: 1,
+                        y: 0,
                       }}
                       exit={{
                         height: 0,
                         opacity: 0,
+                        y: -6,
                       }}
                       transition={{
                         duration: shouldReduceMotion ? 0 : 0.35,

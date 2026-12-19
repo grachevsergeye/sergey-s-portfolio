@@ -32,15 +32,24 @@
 /* Mobile */
 @media (max-width: 768px) {
   .site-container > #services {
-    width: 100%;
+    position: relative;
+
+    width: 100vw;
+    max-width: none;
+
     height: auto;
     min-height: 100svh;
-    margin: 0;
+
+    margin-left: calc(50% - 50vw);
+    margin-right: 0;
+
     padding: 0;
   }
 
   .site-container > #services > .services {
     width: 100%;
+    max-width: none;
+
     height: auto;
     min-height: 100svh;
   }
