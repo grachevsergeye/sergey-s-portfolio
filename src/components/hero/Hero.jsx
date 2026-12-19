@@ -112,7 +112,7 @@ const Hero = () => {
         max-[768px]:justify-start
         max-[768px]:gap-5
         max-[768px]:overflow-visible
-        max-[768px]:px-1
+        max-[768px]:px-4
         max-[768px]:pt-[82px]
         max-[768px]:pb-6
       "

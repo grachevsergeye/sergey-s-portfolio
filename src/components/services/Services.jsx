@@ -95,7 +95,7 @@ const Services = () => {
   const { t } = useTranslation();
 
   const [currentServiceId, setCurrentServiceId] = useState(1);
-
+  const [isModelPlaying, setIsModelPlaying] = useState(true);
   const ref = useRef(null);
 
   const lenis = useLenis();
@@ -332,9 +332,9 @@ min-[2000px]:px-[clamp(48px,4vw,96px)]
 
         {/* COUNTERS */}
         <motion.div
-  variants={counterVariants}
-  animate={isInView ? "animate" : "initial"}
-  className="
+          variants={counterVariants}
+          animate={isInView ? "animate" : "initial"}
+          className="
     counterList
     mt-6 flex w-full
     max-w-[560px]
@@ -355,41 +355,159 @@ min-[2000px]:px-[clamp(48px,4vw,96px)]
       {/* RIGHT SECTION / 3D MODELS */}
       <div
         className="
-  sSection right
-  flex w-1/2 min-w-0
-  flex-col items-center
-  justify-center
+    sSection right
+    relative isolate
+    flex w-1/2 min-w-0
+    flex-col items-center justify-center
 
-  min-[769px]:flex-[0_1_50%]
-  min-[769px]:h-full
-  min-[769px]:scale-[0.96]
-  min-[769px]:origin-center
+    min-[769px]:flex-[0_1_50%]
+    min-[769px]:h-full
+    min-[769px]:scale-[0.96]
+    min-[769px]:origin-center
 
-  [&>*]:h-full
-  [&>*]:w-full
-  [&>*]:min-h-0
+    max-[768px]:mt-auto
+    max-[768px]:flex-none
+    max-[768px]:h-[clamp(180px,28svh,280px)]
+    max-[768px]:min-h-[180px]
+    max-[768px]:w-full
+    max-[768px]:overflow-hidden
+    max-[768px]:scale-100
 
-  max-[768px]:mt-auto
-  max-[768px]:flex-none
-  max-[768px]:h-[clamp(180px,28svh,280px)]
-  max-[768px]:min-h-[180px]
-  max-[768px]:w-full
-  max-[768px]:overflow-hidden
-
-  max-[768px]:scale-100
-
-  min-[2000px]:w-[52%]
-  min-[2000px]:basis-[52%]
-  min-[2000px]:scale-[0.97]
-"
+    min-[2000px]:w-[52%]
+    min-[2000px]:basis-[52%]
+    min-[2000px]:scale-[0.97]
+  "
       >
-        {currentServiceId === 1 ? (
-          <ComputerModelContainer />
-        ) : currentServiceId === 2 ? (
-          <MugcoffeeContainer />
-        ) : (
-          <PizzaModelContainer />
-        )}
+        {/* 3D MODEL — FULL SIZE BACKGROUND LAYER */}
+        <div className="absolute inset-0 z-0 h-full w-full">
+          {currentServiceId === 1 ? (
+            <ComputerModelContainer isPlaying={isModelPlaying} />
+          ) : currentServiceId === 2 ? (
+            <MugcoffeeContainer isPlaying={isModelPlaying} />
+          ) : (
+            <PizzaModelContainer isPlaying={isModelPlaying} />
+          )}
+        </div>
+
+        {/* PAUSE / RESUME CONTROL */}
+        <button
+          type="button"
+          onClick={() => setIsModelPlaying((current) => !current)}
+          aria-label={isModelPlaying ? t("modelPause") : t("modelResume")}
+          aria-pressed={!isModelPlaying}
+          title={isModelPlaying ? t("modelPause") : t("modelResume")}
+          className="
+      absolute right-4 top-4 z-30
+      flex items-center gap-2.5
+
+      rounded-xl border border-white/15
+      bg-[#100d15]/85 px-4 py-3
+      text-sm font-medium text-white
+
+      shadow-lg shadow-black/20
+      backdrop-blur-md
+
+      transition-all duration-200
+      hover:border-[#a17be5]/60
+      hover:bg-[#211a2b]
+
+      focus-visible:outline-2
+      focus-visible:outline-[#b6a1d9]
+      focus-visible:outline-offset-2
+
+      max-[768px]:right-2
+      max-[768px]:top-2
+      max-[768px]:px-3
+      max-[768px]:py-2
+
+      min-[2000px]:right-7
+      min-[2000px]:top-7
+      min-[2000px]:px-5
+      min-[2000px]:py-3.5
+      min-[2000px]:text-base
+    "
+        >
+          {isModelPlaying ? (
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              className="h-4 w-4"
+              aria-hidden="true"
+            >
+              <path d="M8 5v14M16 5v14" />
+            </svg>
+          ) : (
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-4 w-4"
+              aria-hidden="true"
+            >
+              <path d="m8 5 12 7-12 7V5Z" />
+            </svg>
+          )}
+
+          <span>{isModelPlaying ? t("modelPause") : t("modelResume")}</span>
+        </button>
+
+        {/* MOUSE INTERACTION GUIDE */}
+        <div
+          className="
+      pointer-events-none
+      absolute bottom-5 left-1/2 z-30
+      flex -translate-x-1/2 flex-col gap-2
+
+      rounded-xl border border-white/10
+      bg-[#100d15]/85 px-4 py-3
+
+      text-xs text-white/75
+      shadow-lg shadow-black/20
+      backdrop-blur-md
+
+      max-[768px]:hidden
+
+      min-[2000px]:bottom-8
+      min-[2000px]:gap-3
+      min-[2000px]:px-6
+      min-[2000px]:py-4
+      min-[2000px]:text-sm
+    "
+        >
+          <div className="flex items-center gap-3">
+            <span
+              className="
+          min-w-[48px] rounded-md border border-white/20
+          bg-white/10 px-2 py-1 text-center
+          font-semibold tracking-wider text-accent-light
+        "
+            >
+              {t("modelLeftButton")}
+            </span>
+
+            <span>{t("modelRotate")}</span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <span
+              className="
+          min-w-[48px] rounded-md border border-white/20
+          bg-white/10 px-2 py-1 text-center
+          font-semibold tracking-wider text-accent-light
+        "
+            >
+              {t("modelRightButton")}
+            </span>
+
+            <span>{t("modelPan")}</span>
+          </div>
+        </div>
       </div>
     </div>
   );

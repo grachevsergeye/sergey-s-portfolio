@@ -88,3 +88,27 @@
     display: none;
   }
 }
+
+/* =====================================
+   HERO — FULL-BLEED MOBILE LAYOUT
+===================================== */
+
+@media (max-width: 768px) {
+  .site-container > #home {
+    position: relative;
+
+    width: 100vw;
+    max-width: none;
+
+    margin-left: calc(50% - 50vw);
+    margin-right: 0;
+
+    padding: 0;
+  }
+
+  #home > .hero {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+}
